@@ -19,7 +19,7 @@ from app.seed.bundle import read_bundle
 from app.seed.loader import apply_bundle
 from tests.test_airports_api import make_client
 
-NOW = datetime(2026, 11, 13, 12, 0, tzinfo=UTC)  # 17:30 IST, same IST day
+NOW = datetime.now(UTC)
 DEL = AirportPoint(uuid.uuid4(), "DEL", 28.55563, 77.09519)
 GOX = AirportPoint(uuid.uuid4(), "GOX", 15.38, 73.83)
 REPO = Path(__file__).resolve().parents[3]
