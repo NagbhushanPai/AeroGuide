@@ -19,6 +19,8 @@ export type LoungeSummary = components["schemas"]["LoungeSummary"];
 export type LoungeList = components["schemas"]["LoungeList"];
 export type LoungeDetail = components["schemas"]["LoungeDetail"];
 export type CardSummary = components["schemas"]["CardSummary"];
+export type SpendRequirement = components["schemas"]["SpendRequirement"];
+export type RefusalResponse = { recorded: boolean; duplicate: boolean };
 export type CardList = components["schemas"]["CardList"];
 export type CardDetail = components["schemas"]["CardDetail"];
 export type PolicyOut = components["schemas"]["PolicyOut"];
@@ -212,11 +214,16 @@ export function errorDetail(body: unknown): string | null {
 }
 
 /** POST without retries; failures throw ApiError with the API's own wording when it gave one. */
-async function postJson<T>(path: string, body: unknown, signal?: AbortSignal): Promise<T> {
+async function postJson<T>(
+  path: string,
+  body: unknown,
+  signal?: AbortSignal,
+  extraHeaders: Record<string, string> = {},
+): Promise<T> {
   const res = await fetch(`${API_BASE_URL}${path}`, {
     method: "POST",
     signal,
-    headers: { Accept: "application/json", "Content-Type": "application/json" },
+    headers: { Accept: "application/json", "Content-Type": "application/json", ...extraHeaders },
     body: JSON.stringify(body),
   });
   if (!res.ok) {
@@ -260,4 +267,20 @@ export async function fetchAircraft(
     if (err instanceof ApiError && err.status === 404) return null;
     throw err;
   }
+}
+
+export function reportRefusal(
+  body: {
+    card: string;
+    lounge: string;
+    program?: string;
+    airport: string;
+    answer: { status: EligibilityStatus; message: string };
+    note?: string;
+  },
+  sessionId: string,
+): Promise<RefusalResponse> {
+  return postJson<RefusalResponse>("/api/v1/refusals", body, undefined, {
+    "X-Session-ID": sessionId,
+  });
 }

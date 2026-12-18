@@ -825,6 +825,20 @@ export interface components {
       domestic: string | null;
       /** International */
       international: string | null;
+      /** Spend Requirements */
+      spend_requirements?: components["schemas"]["SpendRequirement"][];
+      last_checked?: string | null;
+      source_url?: string | null;
+    };
+    /** SpendRequirement */
+    SpendRequirement: {
+      scope: "domestic" | "international";
+      amount: number;
+      currency: string;
+      window: string;
+      window_description: string;
+      valid_from: string;
+      valid_to: string | null;
     };
     /** CheckOut */
     CheckOut: {

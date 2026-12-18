@@ -131,6 +131,14 @@ def policy(*rules: Rule, scope: str = "domestic", **kw: object) -> Policy:
             "spend_gate",
         ),
         (
+            [policy(SpendGate(amount=50_000, window="previous_calendar_quarter"))],
+            LOUNGE,
+            TRIP,
+            Facts(spend_inr=50_001),
+            Status.YES,
+            "spend_gate",
+        ),
+        (
             [policy(SpendGate(amount=50_000, window="previous_billing_quarter", ambiguous=True))],
             LOUNGE,
             TRIP,

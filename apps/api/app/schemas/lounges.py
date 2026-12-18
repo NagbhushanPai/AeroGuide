@@ -81,6 +81,16 @@ class BankRef(BaseModel):
     url: str
 
 
+class SpendRequirement(BaseModel):
+    scope: Literal["domestic", "international"]
+    amount: int
+    currency: str
+    window: str
+    window_description: str
+    valid_from: date
+    valid_to: date | None
+
+
 class CardSummary(BaseModel):
     slug: str
     name: str
@@ -89,6 +99,9 @@ class CardSummary(BaseModel):
     status: DisplayStatus
     domestic: str | None = Field(description="Summary of the domestic benefit in force today")
     international: str | None
+    spend_requirements: list[SpendRequirement] = Field(default_factory=list)
+    last_checked: date | None = None
+    source_url: str | None = None
 
 
 class CardList(BaseModel):

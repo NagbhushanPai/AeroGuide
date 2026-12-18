@@ -22,7 +22,7 @@ from sqlalchemy.ext.asyncio import AsyncConnection
 from sqlalchemy.orm import aliased
 
 from app.eligibility import engine
-from app.eligibility.rules import ProgramEntitlement, Rule
+from app.eligibility.rules import ProgramEntitlement, Rule, SpendGate
 from app.models import (
     AccessProgram,
     Airport,
@@ -60,6 +60,7 @@ from app.schemas.lounges import (
     ProgramRef,
     ScopePrograms,
     SearchHit,
+    SpendRequirement,
 )
 from app.services.airports import _provenance, _source_columns, display_status
 
@@ -134,6 +135,7 @@ class CatCard:
     network: str | None
     status: _Status
     policies: tuple[CatPolicy, ...]
+    source_url: str | None = None
 
     def in_force(self, scope: str, on: date) -> CatPolicy | None:
         return next(
@@ -286,6 +288,7 @@ async def _load_catalogue(conn: AsyncConnection) -> Catalogue:
             network=r.network,
             status=_Status(r.verification_status, r.verified_at, r.reverify_after_days),
             policies=tuple(by_card.get(r.id, [])),
+            source_url=r.card_source_url,
         )
         for r in card_rows
     }
@@ -342,6 +345,30 @@ def _card_summary_cat(card: CatCard, today: date) -> CardSummary:
         status=card.status.display(today),
         domestic=dom.summary if dom else None,
         international=intl.summary if intl else None,
+        last_checked=card.status.verified_at,
+        source_url=card.source_url,
+        spend_requirements=[
+            SpendRequirement(
+                scope=policy.policy.scope,
+                amount=rule.amount,
+                currency=rule.currency,
+                window=rule.window,
+                valid_from=policy.policy.valid_from,
+                valid_to=policy.policy.valid_to,
+                window_description={
+                    "previous_month": "previous calendar month",
+                    "previous_calendar_quarter": "previous calendar quarter",
+                    "previous_billing_quarter": "previous billing quarter",
+                    "previous_year": "previous year",
+                    "current_year": "current year",
+                    "previous_3_calendar_months": "previous 3 calendar months",
+                    "calendar_quarter": "current calendar quarter",
+                }[rule.window],
+            )
+            for policy in card.policies
+            for rule in policy.policy.rules
+            if isinstance(rule, SpendGate)
+        ],
     )
 
 
@@ -494,10 +521,12 @@ CARD_COLUMNS = (
 
 
 def _card_query() -> Any:
+    source = aliased(Source)
     return (
-        select(*CARD_COLUMNS)
+        select(*CARD_COLUMNS, source.url.label("card_source_url"))
         .join(Bank, Bank.id == CreditCard.bank_id)
         .outerjoin(CardNetwork, CardNetwork.code == CreditCard.network_code)
+        .outerjoin(source, source.id == CreditCard.primary_source_id)
     )
 
 

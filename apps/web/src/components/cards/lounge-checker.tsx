@@ -24,6 +24,7 @@ import {
   checkerParamUpdates,
   parseWholeNumber,
   readCheckerParams,
+  spendRequirementFor,
   type Scope,
 } from "@/lib/checker";
 import {
@@ -36,6 +37,7 @@ import {
 import { replaceParams } from "@/lib/url-state";
 
 import { CardPicker } from "./card-picker";
+import { SpendField } from "./spend-field";
 import { CheckerResults } from "./checker-results";
 
 type CardFacts = { visits: string; spend: string };
@@ -102,7 +104,13 @@ export function LoungeChecker() {
     return {
       slug,
       visits: parseWholeNumber(f.visits, "1"),
-      spend: parseWholeNumber(f.spend, "50,000"),
+      spend: spendRequirementFor(
+        cards.data?.items.find((card) => card.slug === slug),
+        scope,
+        on,
+      )
+        ? parseWholeNumber(f.spend, "50,000")
+        : { value: null, error: null },
     };
   });
   const numbersInvalid =
@@ -123,8 +131,16 @@ export function LoungeChecker() {
   function buildRequest(): EligibilityRequest {
     const factMap: NonNullable<EligibilityRequest["facts"]> = {};
     for (const f of parsedFacts) {
-      if (f.visits.value !== null || f.spend.value !== null) {
-        factMap[f.slug] = { visits_used: f.visits.value, spend_inr: f.spend.value };
+      const hasSpendRule = !!spendRequirementFor(
+        cards.data?.items.find((card) => card.slug === f.slug),
+        scope,
+        on,
+      );
+      if (f.visits.value !== null || (hasSpendRule && f.spend.value !== null)) {
+        factMap[f.slug] = {
+          visits_used: f.visits.value,
+          spend_inr: hasSpendRule ? f.spend.value : null,
+        };
       }
     }
     return {
@@ -345,7 +361,9 @@ export function LoungeChecker() {
             </p>
             <ul className="grid gap-3 md:grid-cols-2">
               {parsedFacts.map((f) => {
-                const name = cards.data?.items.find((c) => c.slug === f.slug)?.name ?? f.slug;
+                const selectedCard = cards.data?.items.find((card) => card.slug === f.slug);
+                const name = selectedCard?.name ?? f.slug;
+                const spendRequirement = spendRequirementFor(selectedCard, scope, on);
                 const value = facts[f.slug] ?? { visits: "", spend: "" };
                 const set = (patch: Partial<CardFacts>) =>
                   setFacts((all) => ({ ...all, [f.slug]: { ...value, ...patch } }));
@@ -363,15 +381,14 @@ export function LoungeChecker() {
                         describedBy={factsHelpId}
                         small
                       />
-                      <NumberField
+                      <SpendField
+                        requirement={spendRequirement}
                         id={`${formId}-${f.slug}-spend`}
-                        label="Spend so far (₹)"
-                        srSuffix={` on ${name}`}
+                        name={name}
                         value={value.spend}
                         onChange={(v) => set({ spend: v })}
                         error={f.spend.error}
                         describedBy={factsHelpId}
-                        small
                       />
                     </div>
                   </li>

@@ -19,6 +19,8 @@ SpendWindow = Literal[
     "previous_billing_quarter",
     "previous_year",
     "current_year",
+    "previous_3_calendar_months",
+    "calendar_quarter",
 ]
 
 

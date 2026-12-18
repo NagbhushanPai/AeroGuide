@@ -3,8 +3,10 @@ import { describe, expect, it } from "vitest";
 import type { CardSummary, EligibilityResponse, LoungeSummary } from "../api/client";
 import {
   checkerParamUpdates,
+  formatSpendThreshold,
   formatTravelDate,
   parseWholeNumber,
+  spendRequirementFor,
   readCheckerParams,
   resultsByLounge,
 } from "../checker";
@@ -49,7 +51,7 @@ describe("parseWholeNumber", () => {
     expect(parseWholeNumber("  ")).toEqual({ value: null, error: null });
   });
   it("accepts commas, spaces and the rupee sign", () => {
-    expect(parseWholeNumber("₹60,000").value).toBe(60000);
+    expect(parseWholeNumber("\u20b960,000").value).toBe(60000);
     expect(parseWholeNumber("1 00 000").value).toBe(100000);
   });
   it("never turns text into 0", () => {
@@ -114,5 +116,44 @@ describe("resultsByLounge", () => {
     ]);
     // The card that gets in is listed first.
     expect(rows[0].verdicts.map((v) => v.card.slug)).toEqual(["two", "one"]);
+  });
+});
+
+describe("spend requirements", () => {
+  const amex = {
+    ...card("amex"),
+    spend_requirements: [
+      {
+        scope: "domestic" as const,
+        amount: 70_000,
+        currency: "INR",
+        window: "previous_calendar_quarter",
+        window_description: "previous calendar quarter",
+        valid_from: "2026-10-01",
+        valid_to: "2027-01-01",
+      },
+      {
+        scope: "domestic" as const,
+        amount: 100_000,
+        currency: "INR",
+        window: "previous_calendar_quarter",
+        window_description: "previous calendar quarter",
+        valid_from: "2027-01-01",
+        valid_to: null,
+      },
+    ],
+  };
+
+  it("uses the date-specific requirement and shows its threshold", () => {
+    const q4 = spendRequirementFor(amex, "domestic", "2026-12-18");
+    const q1 = spendRequirementFor(amex, "domestic", "2027-01-01");
+    expect(q4?.amount).toBe(70_000);
+    expect(q1?.amount).toBe(100_000);
+    expect(formatSpendThreshold(q1!)).toBe("\u20b91,00,000");
+  });
+
+  it("returns no requirement for an unmodelled card or scope", () => {
+    expect(spendRequirementFor(card("other"), "domestic", "2026-12-18")).toBeUndefined();
+    expect(spendRequirementFor(amex, "international", "2026-12-18")).toBeUndefined();
   });
 });

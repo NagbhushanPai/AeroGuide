@@ -6,9 +6,33 @@ import type {
   EligibilityStatus,
   LoungeResult,
   LoungeSummary,
+  SpendRequirement,
 } from "@/lib/api/client";
 
 export type Scope = "domestic" | "international";
+
+export function spendRequirementFor(
+  card: CardSummary | undefined,
+  scope: Scope,
+  travelDate: string,
+): SpendRequirement | undefined {
+  const asOf =
+    travelDate || new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Kolkata" }).format(new Date());
+  return card?.spend_requirements?.find(
+    (requirement) =>
+      requirement.scope === scope &&
+      requirement.valid_from <= asOf &&
+      (requirement.valid_to === null || asOf < requirement.valid_to),
+  );
+}
+
+export function formatSpendThreshold(requirement: SpendRequirement): string {
+  return new Intl.NumberFormat("en-IN", {
+    style: "currency",
+    currency: requirement.currency,
+    maximumFractionDigits: 0,
+  }).format(requirement.amount);
+}
 
 export type Parsed = { value: number | null; error: string | null };
 

@@ -701,10 +701,10 @@ sources:
     retrieved_at: '2026-11-14'
 
   - key: american-express-platinum-travel-source
-    name: 'American Express Platinum Travel: lounge benefit page cited by a tracker (americanexpress.com)'
-    url: https://www.americanexpress.com/in/credit-cards/platinum-travel-credit-card/
+    name: 'American Express Platinum Travel benefits and lounge terms'
+    url: https://www.americanexpress.com/in/benefits/platinum-travel-credit-card/index.html
     source_type: bank
-    retrieved_at: '2026-11-14'
+    retrieved_at: '2026-12-18'
 
   - key: american-express-platinum-reserve-source
     name: 'American Express Platinum Reserve: lounge benefit page cited by a tracker (americanexpress.com)'
