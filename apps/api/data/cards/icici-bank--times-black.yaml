@@ -1,38 +1,37 @@
-# Unverified: imported from a third-party lounge tracker on 2026-11-14.
-# Check every line against the cited source, then mark it verified.
 slug: icici-bank-times-black
 bank: icici-bank
 name: Times Black
 product_url: https://www.icici.bank.in/personal-banking/cards/credit-card/times-black-icici-credit-card
 provenance:
-  status: unverified
+  status: verified
   source: icici-bank-times-black-source
-  notes: Imported from a third-party lounge tracker (checked 4 Oct 2026). AeroGuide hasn't checked it
-    against the source yet.
+  verified_at: 2026-12-18
+  verified_by: codex
+  notes: Confirmed against ICICI Bank's Times Black product page and domestic lounge eligibility terms.
 policies:
 - scope: domestic
   valid_from: 2026-10-04
-  summary: Unlimited.
-  rules: []
-  unmodelled_terms: 'Reported by a third-party lounge tracker and not yet checked by AeroGuide against
-    the bank''s own page. Confirm with the bank before relying on it. Condition reported: None (primary
-    cardholder).'
+  summary: Unlimited complimentary domestic lounge access for primary and add-on cardholders.
+  rules:
+  - type: add_on_cardholders
+    covered: true
   provenance:
-    status: unverified
+    status: verified
     source: icici-bank-times-black-source
-    notes: Imported from a third-party lounge tracker (checked 4 Oct 2026). AeroGuide hasn't checked it
-      against the source yet.
+    verified_at: 2026-12-18
+    verified_by: codex
+    notes: ICICI page confirms unlimited domestic access for primary and add-on cardholders, via card swipe.
 - scope: international
   valid_from: 2026-10-04
-  summary: Unlimited via Priority Pass.
+  summary: Unlimited complimentary international lounge access for primary and add-on cardholders via Priority Pass.
   rules:
   - type: program_entitlement
     program: priority-pass
-    ambiguous: true
-  unmodelled_terms: Reported by a third-party lounge tracker and not yet checked by AeroGuide against
-    the bank's own page. Confirm with the bank before relying on it.
+  - type: add_on_cardholders
+    covered: true
   provenance:
-    status: unverified
+    status: verified
     source: icici-bank-times-black-source
-    notes: Imported from a third-party lounge tracker (checked 4 Oct 2026). AeroGuide hasn't checked it
-      against the source yet.
+    verified_at: 2026-12-18
+    verified_by: codex
+    notes: ICICI page confirms unlimited international access and Priority Pass membership for primary and Plus cardholders.

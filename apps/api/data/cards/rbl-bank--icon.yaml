@@ -1,41 +1,48 @@
-# Unverified: imported from a third-party lounge tracker on 2026-11-14.
-# Check every line against the cited source, then mark it verified.
 slug: rbl-bank-icon
 bank: rbl-bank
 name: Icon
-product_url: https://webassets.rbl.bank.in/document/pdfs/cc-lounge-faq-july-2025.pdf
+product_url: https://www.rblbank.com/credit-cards/icon-credit-card
 provenance:
-  status: unverified
+  status: verified
   source: rbl-bank-icon-source
-  notes: 'Imported from a third-party lounge tracker (not re-checked: verify with the bank). AeroGuide
-    hasn''t checked it against the source yet.'
+  verified_at: '2026-12-18'
+  verified_by: codex
 policies:
 - scope: domestic
-  valid_from: 2026-11-14
-  summary: '2 / quarter. From 1 Jul 2025: spend ₹35,000 in the previous calendar quarter.'
+  valid_from: '2026-12-18'
+  summary: 2 domestic visits per calendar quarter after INR 35,000 eligible retail
+    spend in previous calendar quarter; primary cardmember only. Access is available
+    from day 7 of subsequent quarter.
   rules:
   - type: visit_quota
     count: 2
     period: quarter
-    ambiguous: true
-    note: Count as reported by a third-party tracker.
-  unmodelled_terms: 'Reported by a third-party lounge tracker and not yet checked by AeroGuide against
-    the bank''s own page. Confirm with the bank before relying on it. Condition reported: From 1 Jul 2025:
-    spend ₹35,000 in the previous calendar quarter (the gate is the bank FAQ''s; the count is the trackers'').'
+  - type: spend_gate
+    amount: 35000
+    currency: INR
+    period: calendar_quarter
+    note: Previous calendar quarter qualifying retail spend; access begins on day
+      7 of next quarter.
+  - type: add_on_cardholders
+    covered: false
   provenance:
-    status: unverified
+    status: verified
     source: rbl-bank-icon-source
-    notes: 'Imported from a third-party lounge tracker (not re-checked: verify with the bank). AeroGuide hasn''t
-      checked it against the source yet. Summary review note moved from the summary: The spend gate is from
-      the bank FAQ; the visit count is the trackers''.'
+    verified_at: '2026-12-18'
+    verified_by: codex
 - scope: international
-  valid_from: 2026-11-14
-  summary: Varies.
-  rules: []
-  unmodelled_terms: Reported by a third-party lounge tracker and not yet checked by AeroGuide against
-    the bank's own page. Confirm with the bank before relying on it.
+  valid_from: '2026-12-18'
+  summary: International access is available at 1,400+ lounges, but every visit is
+    chargeable up to USD 35; no complimentary international quota stated in current
+    T&C.
+  rules:
+  - type: fee
+    amount: 35
+    currency: USD
+    applies_to: cardholder
+    note: Up to USD 35 per international visit; billed in INR equivalent.
   provenance:
-    status: unverified
+    status: verified
     source: rbl-bank-icon-source
-    notes: 'Imported from a third-party lounge tracker (not re-checked: verify with the bank). AeroGuide
-      hasn''t checked it against the source yet.'
+    verified_at: '2026-12-18'
+    verified_by: codex

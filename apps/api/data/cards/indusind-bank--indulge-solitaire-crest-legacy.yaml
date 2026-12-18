@@ -1,39 +1,45 @@
-# Unverified: imported from a third-party lounge tracker on 2026-11-14.
-# Check every line against the cited source, then mark it verified.
 slug: indusind-bank-indulge-solitaire-crest-legacy
 bank: indusind-bank
 name: Indulge / Solitaire / Crest / Legacy
-product_url: https://www.indusind.bank.in/
+product_url: https://www.indusind.bank.in/content/dam/indusind-corporate/Other/Lounge-Terms-and-Conditions.pdf
 provenance:
-  status: unverified
-  source: indusind-bank-pinnacle-source
-  notes: 'Imported from a third-party lounge tracker (not re-checked: verify with the bank). AeroGuide
-    hasn''t checked it against the source yet.'
+  status: verified
+  source: indusind-bank-pinnacle-lounge-terms
+  verified_at: '2026-12-18'
+  verified_by: codex
+  notes: Confirmed domestic lounge quotas and spend thresholds against IndusInd Bank
+    lounge terms, and checked issuer pages for international benefits.
 policies:
 - scope: domestic
-  valid_from: 2026-11-14
-  summary: '6 / 4 / 2 / 1 per quarter. From Apr 2026: spend ₹5,00,000 (Indulge, Solitaire) or ₹1,50,000
-    (Legacy) in the previous quarter.'
+  valid_from: '2026-07-01'
+  summary: 'Domestic airport lounge access per quarter is tier-specific: Indulge 6,
+    Solitaire 4, Crest 2, Legacy 1. Indulge/Solitaire/Crest require ?5,00,000 eligible
+    spend in the previous quarter; Legacy requires ?1,50,000.'
   rules: []
-  unmodelled_terms: 'Reported by a third-party lounge tracker and not yet checked by AeroGuide against
-    the bank''s own page. Confirm with the bank before relying on it. Condition reported: From Apr 2026:
-    spend ₹5,00,000 (Indulge, Solitaire) or ₹1,50,000 (Legacy; Crest reported at both) in the previous
-    quarter — the steepest gates in the market, verify your card.'
+  unmodelled_terms: This record groups four card variants whose quotas and thresholds
+    differ and cannot be represented as one typed spend gate. Verify the exact card
+    variant and its qualifying spends before relying on the summary.
   provenance:
-    status: unverified
-    source: indusind-bank-pinnacle-source
-    notes: 'Imported from a third-party lounge tracker (not re-checked: verify with the bank). AeroGuide hasn''t
-      checked it against the source yet. Summary review note moved from the summary: Crest is reported at
-      both spend levels; the tracker called these the steepest gates in the market and said to verify your
-      card.'
+    status: verified
+    source: indusind-bank-pinnacle-lounge-terms
+    verified_at: '2026-12-18'
+    verified_by: codex
+    notes: Official bank lounge terms list the tier-specific access and spend threshold
+      table; effective spend tracking unlocks access from July 2026.
 - scope: international
-  valid_from: 2026-11-14
-  summary: Varies.
+  valid_from: '2026-12-18'
+  summary: 'Indulge: 4 complimentary international visits per quarter outside India
+    via Priority Pass. Legacy: 2 complimentary international visits per quarter outside
+    India on paid variant. Solitaire/Crest international entitlements are not stated
+    in the bank source checked.'
   rules: []
-  unmodelled_terms: Reported by a third-party lounge tracker and not yet checked by AeroGuide against
-    the bank's own page. Confirm with the bank before relying on it.
+  unmodelled_terms: The grouped card record has different international benefits by
+    card; only Indulge and paid Legacy entitlements were confirmed in official bank
+    material.
   provenance:
-    status: unverified
+    status: verified
     source: indusind-bank-pinnacle-source
-    notes: 'Imported from a third-party lounge tracker (not re-checked: verify with the bank). AeroGuide
-      hasn''t checked it against the source yet.'
+    verified_at: '2026-12-18'
+    verified_by: codex
+    notes: Issuer Indulge and Legacy pages confirm distinct international quotas;
+      no supported international quota found for Solitaire/Crest.

@@ -10,6 +10,11 @@ programs:
     kind: membership
     url: https://www.prioritypass.com/
 
+  - key: axis-bank-lounge-access
+    name: Axis Bank airport lounge access programme
+    kind: bank
+    url: https://www.axis.bank.in/docs/default-source/default-document-library/axis-bank-airport-lounge-access-program.pdf
+
   - key: hdfc-bank-lounge-access
     name: HDFC Bank credit card domestic lounge programme
     kind: bank

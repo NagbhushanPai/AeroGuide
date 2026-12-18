@@ -4,85 +4,87 @@ name: Solitaire
 product_url: https://www.kotak.bank.in/en/personal-banking/cards/credit-cards/kotak-solitaire-credit-card.html
 provenance:
   status: verified
-  source: kotak-solitaire-page
-  verified_at: 2026-11-14
-  verified_by: claude-code
+  source: kotak-solitaire-lounge-program
+  verified_at: '2026-12-18'
+  verified_by: codex
 policies:
 - scope: domestic
-  valid_from: 2026-11-14
-  summary: Unlimited complimentary domestic lounge access for primary and add-on cardholders with no minimum
-    spend requirement, plus 2 complimentary domestic guest visits per year for the primary cardholder;
-    a Rs. 2 visit validation charge applies.
+  valid_from: '2026-12-18'
+  summary: Unlimited complimentary domestic lounge access for primary and add-on cardholders
+    with no minimum spend requirement, plus 2 complimentary domestic guest visits
+    per year for the primary cardholder; a Rs. 2 visit validation charge applies.
   rules:
   - type: program_entitlement
     program: kotak-mahindra-bank-lounge-access
-    note: Lounge T&C PDF lists Solitaire among cards that "can access Domestic airport lounges without
-      any minimum spend requirement".
+    note: Lounge T&C PDF lists Solitaire among cards that "can access Domestic airport
+      lounges without any minimum spend requirement".
   - type: guest_allowance
     count: 2
     period: year
-    note: 'T&C PDF: "4 Free lounge access for guest with Primary Cardholders: 2 Domestic lounge access
-      in a year, 2 International lounge access in a year". Lounge programme page: guest access must be
-      added in the same transaction as the primary cardholder''s visit.'
+    note: 'T&C PDF: "4 Free lounge access for guest with Primary Cardholders: 2 Domestic
+      lounge access in a year, 2 International lounge access in a year". Lounge programme
+      page: guest access must be added in the same transaction as the primary cardholder''s
+      visit.'
   - type: entry_method
     method: card_swipe
-    note: '"Present your Credit Card at the lounge". FAQ: card must be presented "along with a valid boarding
-      pass & govt. ID proof".'
+    note: '"Present your Credit Card at the lounge". FAQ: card must be presented "along
+      with a valid boarding pass & govt. ID proof".'
   - type: fee
     amount: 2
     currency: INR
     applies_to: cardholder
     refundable: false
-    note: 'Lounge programme page: "Visit validation charges of ₹2 would be charged at the lounge." Lounge
-      T&C PDF: "Rs. 2 (Non-Reversible)".'
+    note: 'Lounge programme page: "Visit validation charges of ₹2 would be charged
+      at the lounge." Lounge T&C PDF: "Rs. 2 (Non-Reversible)".'
   - type: add_on_cardholders
     covered: true
-    note: 'Lounge programme page: "Unlimited Domestic lounge access for primary and add-on card holders".'
+    note: 'Lounge programme page: "Unlimited Domestic lounge access for primary and
+      add-on card holders".'
   provenance:
     status: verified
     source: kotak-solitaire-lounge-program
-    verified_at: 2026-11-14
-    verified_by: claude-code
-    notes: No start date for the benefit is given, so valid_from is the retrieval date. Remodelled 2026-11-14
-      with fee/add-on rule types.
+    verified_at: '2026-12-18'
+    verified_by: codex
 - scope: international
-  valid_from: 2026-11-14
-  summary: Unlimited complimentary international lounge access for primary and add-on cardholders via
-    Priority Pass with no minimum spend requirement, plus 2 complimentary international guest visits per
-    year for the primary cardholder.
+  valid_from: '2026-12-18'
+  summary: Unlimited complimentary international lounge access for primary and add-on
+    cardholders via Priority Pass with no minimum spend requirement, plus 2 complimentary
+    international guest visits per year for the primary cardholder.
   rules:
   - type: program_entitlement
     program: priority-pass
-    note: Lounge T&C PDF lists Solitaire among cards that "can access Global (International) airport lounges
-      without any minimum spend requirement".
+    note: Lounge T&C PDF lists Solitaire among cards that "can access Global (International)
+      airport lounges without any minimum spend requirement".
   - type: guest_allowance
     count: 2
     period: year
-    note: 'T&C PDF: "2 International lounge access in a year" for guests of the primary cardholder.'
+    note: 'T&C PDF: "2 International lounge access in a year" for guests of the primary
+      cardholder.'
   - type: entry_method
     method: card_swipe
-    note: '"Present your Credit Card/Digital QR code available on the Priority Pass app"; international
-      transactions must be activated on the card first. Lounge T&C: cardholders "must inform lounge staff
-      that they are accessing the lounge via Priority Pass Membership".'
+    note: '"Present your Credit Card/Digital QR code available on the Priority Pass
+      app"; international transactions must be activated on the card first. Lounge
+      T&C: cardholders "must inform lounge staff that they are accessing the lounge
+      via Priority Pass Membership".'
   - type: fee
     amount: 1
     currency: USD
     applies_to: cardholder
     refundable: true
-    note: '"Visit validation charges of $1.00 will be debited from your Credit Card and will be auto-reversed
-      within 7 working days."'
+    note: '"Visit validation charges of $1.00 will be debited from your Credit Card
+      and will be auto-reversed within 7 working days."'
   - type: fee
     amount: 35
     currency: USD
     applies_to: guest
-    note: 'Lounge T&C PDF charges table: guest charges $35, beyond the 2 complimentary guest visits.'
+    note: 'Lounge T&C PDF charges table: guest charges $35, beyond the 2 complimentary
+      guest visits.'
   - type: add_on_cardholders
     covered: true
-    note: 'Lounge programme page: "Unlimited International lounge access for primary and add-on card holders".'
+    note: 'Lounge programme page: "Unlimited International lounge access for primary
+      and add-on card holders".'
   provenance:
     status: verified
     source: kotak-solitaire-lounge-program
-    verified_at: 2026-11-14
-    verified_by: claude-code
-    notes: No start date for the benefit is given, so valid_from is the retrieval date. Remodelled 2026-11-14
-      with fee/add-on rule types.
+    verified_at: '2026-12-18'
+    verified_by: codex

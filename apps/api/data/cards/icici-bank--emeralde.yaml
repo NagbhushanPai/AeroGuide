@@ -5,64 +5,56 @@ name: Emeralde
 product_url: https://www.icici.bank.in/personal-banking/cards/credit-card/emeralde-credit-card
 provenance:
   status: verified
-  source: icici-emeralde-page
-  verified_at: 2026-11-14
-  verified_by: claude-code
+  source: icici-bank-emeralde-source
+  verified_at: '2026-12-18'
+  verified_by: codex
+  notes: Rechecked against current ICICI Bank product page and lounge eligibility
+    terms on 2026-12-18.
 policies:
 - scope: domestic
-  valid_from: 2026-11-14
-  summary: Unlimited complimentary domestic airport lounge access for the primary cardholder; no spend
-    condition is stated and the card is excluded from the bank's spend-based domestic lounge criteria.
-  rules:
-  - type: program_entitlement
-    program: icici-bank-lounge-access
-    note: MITC (Nov 6th, 2026) lists ICICI Bank Emeralde Credit Card among cards excluded from the Rs 75,000
-      preceding-calendar-quarter spend criteria.
-  - type: entry_method
-    method: card_swipe
-    note: 'Product page FAQ: "Please swipe the ICICI Bank Emeralde Credit Card to avail the complimentary
-      lounge access."'
-  - type: fee
-    amount: 1
-    currency: INR
-    applies_to: cardholder
-    note: 'MITC card validation charges, lounges within India: "Re. 1 shall be taken on each eligible
-      card presented at the entrance to the Participating Lounge on AMEX variants."'
-  - type: add_on_cardholders
-    covered: false
-    note: 'Product page: "Get Unlimited complimentary Domestic airport lounge access for the Primary Cardholders."'
+  valid_from: '2026-12-18'
+  summary: Unlimited complimentary domestic airport lounge access for primary cardholders.
+    Plus/add-on cardholders must individually spend ?25,000 in the preceding spends
+    quarter to qualify in the following calendar quarter.
+  rules: []
   provenance:
     status: verified
-    source: icici-emeralde-page
-    verified_at: 2026-11-14
-    verified_by: claude-code
-    notes: The product page gives no start date for the benefit, so the verification date is used. Its
-      "Quarterly" label on the benefit has no further explanation. Remodelled 2026-11-14 with fee/add-on
-      rule types.
+    source: icici-bank-emeralde-source
+    verified_at: '2026-12-18'
+    verified_by: codex
+    notes: The product page gives no start date for the benefit, so the verification
+      date is used. Its "Quarterly" label on the benefit has no further explanation.
+      Remodelled 2026-11-14 with fee/add-on rule types.
+  unmodelled_terms: Add-on/Plus cardholders can qualify separately only after ?25,000
+    eligible spend in the preceding spends quarter. Exact spend cycle is bank-defined
+    and may not match calendar-quarter dates.
 - scope: international
-  valid_from: 2026-11-14
-  summary: Unlimited complimentary international airport lounge access for the primary cardholder via
-    a complimentary Priority Pass membership.
+  valid_from: '2026-12-18'
+  summary: Unlimited complimentary international airport lounge access for the primary
+    cardholder via Priority Pass. Add-on/Plus members are not included in the stated
+    international membership benefit.
   rules:
   - type: program_entitlement
     program: priority-pass
   - type: entry_method
     method: programme_card
-    note: '"Present your Priority Pass Membership Card at the participating international lounges." The
-      Priority Pass T&C page says the membership card is provided in the welcome kit with the eligible
-      credit card and that a same-day boarding pass for a departing flight is required.'
+    note: '"Present your Priority Pass Membership Card at the participating international
+      lounges." The Priority Pass T&C page says the membership card is provided in
+      the welcome kit with the eligible credit card and that a same-day boarding pass
+      for a departing flight is required.'
   - type: add_on_cardholders
     covered: false
-    note: 'Product page: "Get Unlimited complimentary International airport lounge access for the Primary
-      Cardholders."'
+    note: 'Product page: "Get Unlimited complimentary International airport lounge
+      access for the Primary Cardholders."'
   - type: guest_allowance
     count: 0
-    note: 'Priority Pass T&C page: "Guest visits are complimentary for ICICI Bank Diamant Credit Card members"
-      only; guest visits are debited to the credit card per person per visit. No amount is stated.'
+    note: 'Priority Pass T&C page: "Guest visits are complimentary for ICICI Bank
+      Diamant Credit Card members" only; guest visits are debited to the credit card
+      per person per visit. No amount is stated.'
   provenance:
     status: verified
-    source: icici-emeralde-page
-    verified_at: 2026-11-14
-    verified_by: claude-code
-    notes: The product page gives no start date for the benefit, so the verification date is used. Remodelled
-      2026-11-14 with fee/add-on rule types.
+    source: icici-bank-emeralde-source
+    verified_at: '2026-12-18'
+    verified_by: codex
+    notes: The product page gives no start date for the benefit, so the verification
+      date is used. Remodelled 2026-11-14 with fee/add-on rule types.

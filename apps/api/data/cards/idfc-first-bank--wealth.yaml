@@ -1,46 +1,43 @@
-# Unverified: imported from a third-party lounge tracker on 2026-11-14.
-# Check every line against the cited source, then mark it verified.
 slug: idfc-first-bank-wealth
 bank: idfc-first-bank
 name: Wealth
 product_url: https://www.idfcfirst.bank.in/credit-card/benefits/lounge-access
 provenance:
-  status: unverified
-  source: idfc-first-bank-mayura-source
-  notes: Imported from a third-party lounge tracker (checked 4 Oct 2026). AeroGuide hasn't checked it
-    against the source yet.
+  status: verified
+  source: idfc-first-bank-wealth-source
+  verified_at: 2026-12-18
+  verified_by: codex
+  notes: Confirmed against IDFC FIRST Bank's current lounge access page; it specifies one domestic and one international visit per quarter, activated by monthly spend.
 policies:
 - scope: domestic
-  valid_from: 2026-10-04
-  summary: '1 / quarter. From Apr 2026: spend ₹20,000 in the calendar month for the next month''s access
-    (was 2 / quarter).'
+  valid_from: 2026-06-18
+  summary: 1 complimentary domestic airport lounge visit per quarter; requires ?20,000 spend in the current calendar month for next month's access.
   rules:
   - type: visit_quota
     count: 1
     period: quarter
-    ambiguous: true
-    note: Count as reported by a third-party tracker.
-  unmodelled_terms: 'Reported by a third-party lounge tracker and not yet checked by AeroGuide against
-    the bank''s own page. Confirm with the bank before relying on it. Condition reported: From Apr 2026:
-    spend ₹20,000 in the calendar month for the next month''s access (was 2 / quarter).'
+  - type: spend_gate
+    amount: 20000
+    window: previous_month
   provenance:
-    status: unverified
-    source: idfc-first-bank-mayura-source
-    notes: Imported from a third-party lounge tracker (checked 4 Oct 2026). AeroGuide hasn't checked it
-      against the source yet.
+    status: verified
+    source: idfc-first-bank-wealth-source
+    verified_at: 2026-12-18
+    verified_by: codex
+    notes: Current bank lounge access page confirms the quota and spend gate.
 - scope: international
-  valid_from: 2026-10-04
-  summary: 1 / quarter.
+  valid_from: 2026-06-18
+  summary: 1 complimentary overseas airport lounge visit per quarter; requires ?20,000 spend in the current calendar month for next month's access.
   rules:
   - type: visit_quota
     count: 1
     period: quarter
-    ambiguous: true
-    note: Count as reported by a third-party tracker.
-  unmodelled_terms: Reported by a third-party lounge tracker and not yet checked by AeroGuide against
-    the bank's own page. Confirm with the bank before relying on it.
+  - type: spend_gate
+    amount: 20000
+    window: previous_month
   provenance:
-    status: unverified
-    source: idfc-first-bank-mayura-source
-    notes: Imported from a third-party lounge tracker (checked 4 Oct 2026). AeroGuide hasn't checked it
-      against the source yet.
+    status: verified
+    source: idfc-first-bank-wealth-source
+    verified_at: 2026-12-18
+    verified_by: codex
+    notes: Current bank lounge access page confirms the quota and spend gate.

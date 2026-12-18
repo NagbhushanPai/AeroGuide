@@ -1,47 +1,48 @@
-# Unverified: imported from a third-party lounge tracker on 2026-11-14.
-# Check every line against the cited source, then mark it verified.
 slug: icici-bank-adani-one-signature
 bank: icici-bank
 name: Adani One Signature
 product_url: https://www.icici.bank.in/personal-banking/cards/credit-card/adani-icici-credit-card/signature-credit-card
 provenance:
-  status: unverified
+  status: verified
   source: icici-bank-adani-one-signature-source
-  notes: Imported from a third-party lounge tracker (checked 4 Oct 2026). AeroGuide hasn't checked it
-    against the source yet.
+  verified_at: 2026-12-18
+  verified_by: codex
+  notes: Confirmed against ICICI Bank's Adani One Signature product page.
 policies:
 - scope: domestic
   valid_from: 2026-10-04
-  summary: '4 / quarter. From 1 Jul 2026: spend ₹75,000 in the preceding spends quarter (was unconditional).'
+  summary: 4 complimentary domestic lounge visits per quarter for the primary cardholder after spending ₹75,000 in the preceding spends quarter.
   rules:
   - type: visit_quota
     count: 4
     period: quarter
-    ambiguous: true
-    note: Count as reported by a third-party tracker.
-  unmodelled_terms: 'Reported by a third-party lounge tracker and not yet checked by AeroGuide against
-    the bank''s own page. Confirm with the bank before relying on it. Condition reported: From 1 Jul 2026:
-    spend ₹75,000 in the preceding spends quarter (was unconditional). Adani One Platinum is gated the
-    same way; its count was not checked.'
+  - type: spend_gate
+    amount: 75000
+    window: previous_calendar_quarter
+    note: The bank describes qualifying spends in the preceding spends quarter and access in the following calendar quarter.
+  - type: add_on_cardholders
+    covered: false
+    note: Domestic lounge benefit is exclusively applicable to the primary cardholder.
   provenance:
-    status: unverified
+    status: verified
     source: icici-bank-adani-one-signature-source
-    notes: 'Imported from a third-party lounge tracker (checked 4 Oct 2026). AeroGuide hasn''t checked it
-      against the source yet. Summary review note moved from the summary: Adani One Platinum is gated the
-      same way; its count was not checked.'
+    verified_at: 2026-12-18
+    verified_by: codex
+    notes: Confirmed against ICICI product page; removed the tracker claim about Adani One Platinum because this file covers Signature only.
 - scope: international
   valid_from: 2026-10-04
-  summary: 2 / year.
+  summary: 2 complimentary international lounge visits per year for the primary cardholder via Priority Pass.
   rules:
+  - type: program_entitlement
+    program: priority-pass
   - type: visit_quota
     count: 2
     period: year
-    ambiguous: true
-    note: Count as reported by a third-party tracker.
-  unmodelled_terms: Reported by a third-party lounge tracker and not yet checked by AeroGuide against
-    the bank's own page. Confirm with the bank before relying on it.
+  - type: add_on_cardholders
+    covered: false
   provenance:
-    status: unverified
+    status: verified
     source: icici-bank-adani-one-signature-source
-    notes: Imported from a third-party lounge tracker (checked 4 Oct 2026). AeroGuide hasn't checked it
-      against the source yet.
+    verified_at: 2026-12-18
+    verified_by: codex
+    notes: ICICI product page states two annual international visits for the primary cardholder.

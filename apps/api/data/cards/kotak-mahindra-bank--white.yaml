@@ -1,48 +1,49 @@
-# Unverified: imported from a third-party lounge tracker on 2026-11-14.
-# Check every line against the cited source, then mark it verified.
 slug: kotak-mahindra-bank-white
 bank: kotak-mahindra-bank
 name: White
-product_url: https://www.kotak.bank.in/en/personal-banking/cards/credit-cards/white-credit-card/lounge-program.html
+product_url: https://www.kotak.bank.in/en/personal-banking/cards/credit-cards/white-credit-card/features.html
 provenance:
-  status: unverified
+  status: verified
   source: kotak-mahindra-bank-white-source
-  notes: Imported from a third-party lounge tracker (checked 4 Oct 2026). AeroGuide hasn't checked it
-    against the source yet.
+  verified_at: '2026-12-18'
+  verified_by: codex
 policies:
 - scope: domestic
-  valid_from: 2026-10-04
-  summary: 2 / quarter (8 / year).
+  valid_from: '2026-12-18'
+  summary: 2 complimentary visit(s) per calendar quarter. Spend INR 100,000 in a calendar
+    quarter to unlock two domestic visits in the following calendar quarter, effective
+    1 April 2026. Primary cardholder eligibility applies.
   rules:
   - type: visit_quota
     count: 2
     period: quarter
-    ambiguous: true
-    note: Count as reported by a third-party tracker.
-  unmodelled_terms: 'Reported by a third-party lounge tracker and not yet checked by AeroGuide against
-    the bank''s own page. Confirm with the bank before relying on it. Condition reported: None (not in
-    the ₹75,000 gate list).'
+  - type: add_on_cardholders
+    covered: false
+  - type: spend_gate
+    amount: 100000
+    currency: INR
+    period: calendar_quarter
+    note: Spend INR 100,000 in a calendar quarter to unlock two domestic visits in
+      the following calendar quarter, effective 1 April 2026.
   provenance:
-    status: unverified
+    status: verified
     source: kotak-mahindra-bank-white-source
-    notes: Imported from a third-party lounge tracker (checked 4 Oct 2026). AeroGuide hasn't checked it
-      against the source yet.
+    verified_at: '2026-12-18'
+    verified_by: codex
 - scope: international
-  valid_from: 2026-10-04
-  summary: 4 / year via Priority Pass.
+  valid_from: '2026-12-18'
+  summary: 4 complimentary international lounge visits per year via Priority Pass;
+    primary cardholder only.
   rules:
   - type: program_entitlement
     program: priority-pass
-    ambiguous: true
   - type: visit_quota
     count: 4
     period: year
-    ambiguous: true
-    note: Count as reported by a third-party tracker.
-  unmodelled_terms: Reported by a third-party lounge tracker and not yet checked by AeroGuide against
-    the bank's own page. Confirm with the bank before relying on it.
+  - type: add_on_cardholders
+    covered: false
   provenance:
-    status: unverified
+    status: verified
     source: kotak-mahindra-bank-white-source
-    notes: Imported from a third-party lounge tracker (checked 4 Oct 2026). AeroGuide hasn't checked it
-      against the source yet.
+    verified_at: '2026-12-18'
+    verified_by: codex

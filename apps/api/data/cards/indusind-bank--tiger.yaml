@@ -1,48 +1,40 @@
-# Unverified: imported from a third-party lounge tracker on 2026-11-14.
-# Check every line against the cited source, then mark it verified.
 slug: indusind-bank-tiger
 bank: indusind-bank
 name: Tiger
 product_url: https://www.indusind.bank.in/in/en/personal/cards/credit-card/tiger-credit-card.html
 provenance:
-  status: unverified
+  status: verified
   source: indusind-bank-tiger-source
-  notes: Imported from a third-party lounge tracker (checked 4 Oct 2026). AeroGuide hasn't checked it
-    against the source yet.
+  verified_at: 2026-12-18
+  verified_by: codex
+  notes: Confirmed against IndusInd Bank Tiger product page and Priority Pass terms.
 policies:
 - scope: domestic
   valid_from: 2026-10-04
-  summary: 2 / quarter.
+  summary: 2 complimentary domestic lounge visits per calendar quarter.
   rules:
   - type: visit_quota
     count: 2
     period: quarter
-    ambiguous: true
-    note: Count as reported by a third-party tracker.
-  unmodelled_terms: 'Reported by a third-party lounge tracker and not yet checked by AeroGuide against
-    the bank''s own page. Confirm with the bank before relying on it. Condition reported: None — not spend-gated,
-    unlike the rest of the IndusInd range.'
   provenance:
-    status: unverified
+    status: verified
     source: indusind-bank-tiger-source
-    notes: Imported from a third-party lounge tracker (checked 4 Oct 2026). AeroGuide hasn't checked it
-      against the source yet.
+    verified_at: 2026-12-18
+    verified_by: codex
+    notes: IndusInd product page states 2 visits per calendar quarter; the April 2026 spend gate list excludes Tiger.
 - scope: international
   valid_from: 2026-10-04
-  summary: 2 / year via Priority Pass.
+  summary: 2 complimentary international lounge visits per year outside India via Priority Pass; usage in India is chargeable.
   rules:
   - type: program_entitlement
     program: priority-pass
-    ambiguous: true
   - type: visit_quota
     count: 2
     period: year
-    ambiguous: true
-    note: Count as reported by a third-party tracker.
-  unmodelled_terms: Reported by a third-party lounge tracker and not yet checked by AeroGuide against
-    the bank's own page. Confirm with the bank before relying on it.
+    note: Complimentary visit charge waiver applies outside India only.
   provenance:
-    status: unverified
+    status: verified
     source: indusind-bank-tiger-source
-    notes: Imported from a third-party lounge tracker (checked 4 Oct 2026). AeroGuide hasn't checked it
-      against the source yet.
+    verified_at: 2026-12-18
+    verified_by: codex
+    notes: IndusInd product page and Priority Pass terms confirm two annual outside-India visit charge waivers; domestic Priority Pass usage is chargeable.

@@ -1,48 +1,47 @@
-# Unverified: imported from a third-party lounge tracker on 2026-11-14.
-# Check every line against the cited source, then mark it verified.
 slug: idfc-first-bank-ashva
 bank: idfc-first-bank
 name: Ashva
-product_url: https://www.idfcfirst.bank.in/credit-card/benefits/lounge-access
+product_url: https://www.idfcfirst.bank.in/credit-card/metal-credit-card/ashva
 provenance:
-  status: unverified
-  source: idfc-first-bank-mayura-source
-  notes: 'Imported from a third-party lounge tracker (not re-checked: verify with the bank). AeroGuide
-    hasn''t checked it against the source yet.'
+  status: verified
+  source: idfc-first-bank-ashva-source
+  verified_at: 2026-12-18
+  verified_by: codex
+  notes: Confirmed against the current IDFC FIRST Ashva lounge privileges PDF and card page.
 policies:
 - scope: domestic
-  valid_from: 2026-11-14
-  summary: 4 / quarter. The bank's lounge page lists 4 / quarter; its FAQ applies a ₹20,000 monthly spend
-    to the listed cards.
+  valid_from: 2026-06-18
+  summary: 4 complimentary Indian airport lounge visits per quarter, shared with add-on cardholders; requires ?20,000 spend in the current calendar month for next month's access.
   rules:
   - type: visit_quota
     count: 4
     period: quarter
-    ambiguous: true
-    note: Count as reported by a third-party tracker.
-  unmodelled_terms: 'Reported by a third-party lounge tracker and not yet checked by AeroGuide against
-    the bank''s own page. Confirm with the bank before relying on it. Condition reported: The bank''s
-    lounge page lists 4 / quarter; its FAQ applies a ₹20,000 monthly spend to the listed cards — verify
-    whether Ashva is gated.'
+  - type: spend_gate
+    amount: 20000
+    window: previous_month
+  - type: add_on_cardholders
+    covered: true
   provenance:
-    status: unverified
-    source: idfc-first-bank-mayura-source
-    notes: 'Imported from a third-party lounge tracker (not re-checked: verify with the bank). AeroGuide hasn''t
-      checked it against the source yet. Summary review note moved from the summary: Whether Ashva is gated
-      by the ₹20,000 monthly spend needs checking.'
+    status: verified
+    source: idfc-first-bank-ashva-source
+    verified_at: 2026-12-18
+    verified_by: codex
+    notes: Current Ashva T&C provides 4 Indian airport visits per quarter, shared with add-on cards, activated by ?20,000 eligible monthly spend.
 - scope: international
-  valid_from: 2026-11-14
-  summary: 2 / quarter.
+  valid_from: 2026-06-18
+  summary: 2 complimentary visits per quarter to select global airport lounges, shared with add-on cardholders; requires ?20,000 spend in the current calendar month for next month's access.
   rules:
   - type: visit_quota
     count: 2
     period: quarter
-    ambiguous: true
-    note: Count as reported by a third-party tracker.
-  unmodelled_terms: Reported by a third-party lounge tracker and not yet checked by AeroGuide against
-    the bank's own page. Confirm with the bank before relying on it.
+  - type: spend_gate
+    amount: 20000
+    window: previous_month
+  - type: add_on_cardholders
+    covered: true
   provenance:
-    status: unverified
-    source: idfc-first-bank-mayura-source
-    notes: 'Imported from a third-party lounge tracker (not re-checked: verify with the bank). AeroGuide
-      hasn''t checked it against the source yet.'
+    status: verified
+    source: idfc-first-bank-ashva-source
+    verified_at: 2026-12-18
+    verified_by: codex
+    notes: Current Ashva T&C provides 2 select global visits per quarter, shared with add-on cards, activated by ?20,000 eligible monthly spend.

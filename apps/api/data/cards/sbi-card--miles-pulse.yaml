@@ -1,29 +1,48 @@
-# Unverified: imported from a third-party lounge tracker on 2026-11-14.
-# Check every line against the cited source, then mark it verified.
 slug: sbi-card-miles-pulse
 bank: sbi-card
 name: Miles / Pulse
-product_url: https://www.sbicard.com/sbi-card-en/assets/docs/pdf/lounge-benefits.pdf
+product_url: https://www.sbicard.com/en/personal/benefits/airport-lounge-access.page
 provenance:
-  status: unverified
+  status: verified
   source: sbi-lounge-revision-pdf
-  notes: Imported from a third-party lounge tracker (checked 4 Oct 2026). AeroGuide hasn't checked it
-    against the source yet.
+  verified_at: '2026-12-18'
+  verified_by: codex
 policies:
 - scope: domestic
-  valid_from: 2026-10-04
-  summary: 1 / quarter (4 / year).
+  valid_from: '2026-12-18'
+  summary: 'SBI Card PULSE: 4 complimentary domestic visits per year, limited to one
+    per quarter, effective 10 January 2026. SBI Card MILES is a separate product with
+    different terms.'
   rules:
+  - type: visit_quota
+    count: 4
+    period: year
   - type: visit_quota
     count: 1
     period: quarter
-    ambiguous: true
-    note: Count as reported by a third-party tracker.
-  unmodelled_terms: 'Reported by a third-party lounge tracker and not yet checked by AeroGuide against
-    the bank''s own page. Confirm with the bank before relying on it. Condition reported: None; cut from
-    8 / year on 10 Jan 2026 (also Doctor''s SBI Card, Air India SBI Platinum, Etihad Guest).'
+  unmodelled_terms: This record groups SBI Card MILES and SBI Card PULSE, whose quotas
+    differ. The 10 Jan 2026 revision applies to PULSE and MILES; MILES has separate
+    product-specific terms.
   provenance:
-    status: unverified
+    status: verified
     source: sbi-lounge-revision-pdf
-    notes: Imported from a third-party lounge tracker (checked 4 Oct 2026). AeroGuide hasn't checked it
-      against the source yet.
+    verified_at: '2026-12-18'
+    verified_by: codex
+- scope: international
+  valid_from: '2026-12-18'
+  summary: SBI Card PULSE has a complimentary Priority Pass membership but visits
+    are chargeable; no complimentary international visit quota is listed.
+  rules:
+  - type: program_entitlement
+    program: priority-pass
+  - type: fee
+    amount: 27
+    currency: USD
+    applies_to: cardholder
+    note: SBI Card Priority Pass visits are chargeable where no complimentary visit
+      quota is specified.
+  provenance:
+    status: verified
+    source: sbi-lounge-revision-pdf
+    verified_at: '2026-12-18'
+    verified_by: codex

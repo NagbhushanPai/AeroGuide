@@ -1,876 +1,820 @@
-# Sources cited by the seed files (ADR-0006). `key` is how other files refer to a source.
-# source_type: official_airport | aai | airline | bank | lounge_operator | network_program |
-#              licensed_provider | secondary
-# A `verified` record must cite a non-secondary source. Secondary sources (news, Wikipedia,
-# OurAirports) can only support `unverified` records, or lead you to a primary source.
-# `publisher` is left empty until the operator has been confirmed from the source itself.
 sources:
-  - key: ourairports
-    name: OurAirports open data
-    url: https://github.com/davidmegginson/ourairports-data
-    publisher: OurAirports
-    source_type: secondary
-    retrieved_at: 2026-11-13
-
-  - key: del-official
-    name: Delhi Airport official website
-    url: https://www.newdelhiairport.in/
-    source_type: official_airport
-    retrieved_at: 2026-11-13
-
-  - key: blr-official
-    name: Kempegowda International Airport Bengaluru official website
-    url: https://www.bengaluruairport.com/
-    source_type: official_airport
-    retrieved_at: 2026-11-13
-
-  - key: hyd-official
-    name: Rajiv Gandhi International Airport official website
-    url: https://www.hyderabad.aero/
-    source_type: official_airport
-    retrieved_at: 2026-11-13
-
-  - key: maa-aai
-    name: Chennai Airport page, Airports Authority of India
-    url: https://www.aai.aero/en/airports/chennai
-    publisher: Airports Authority of India
-    source_type: aai
-    retrieved_at: 2026-11-13
-
-  - key: cok-official
-    name: Cochin International Airport official website
-    url: https://www.cial.aero/
-    source_type: official_airport
-    retrieved_at: 2026-11-13
-
-  - key: jai-official
-    name: Jaipur International Airport official website
-    url: https://jaipur.adaniairports.com/
-    source_type: official_airport
-    retrieved_at: 2026-11-13
-
-  - key: openstreetmap
-    name: OpenStreetMap
-    url: https://www.openstreetmap.org/copyright
-    publisher: OpenStreetMap contributors
-    source_type: secondary
-    retrieved_at: 2026-11-14
-
-  - key: axis-horizon-page
-    name: Axis Bank HORIZON Credit Card product page
-    url: https://www.axis.bank.in/cards/credit-card/axis-horizon-credit-card
-    publisher: Axis Bank
-    source_type: bank
-    retrieved_at: 2026-11-14
-
-  - key: axis-horizon-tnc-pdf
-    name: Axis Bank HORIZON Credit Card Terms and Conditions (PDF, section 8 Complimentary Lounge access)
-    url: https://www.axis.bank.in/docs/default-source/default-document-library/credit-cards/terms-and-conditions-for-horizon-credit-card.pdf
-    publisher: Axis Bank
-    source_type: bank
-    retrieved_at: 2026-11-14
-
-  - key: axis-magnus-page
-    name: Axis Bank Magnus Credit Card product page
-    url: https://www.axis.bank.in/cards/credit-card/axis-bank-magnus-credit-card
-    publisher: Axis Bank
-    source_type: bank
-    retrieved_at: 2026-11-14
-
-  - key: axis-magnus-travel-stay
-    name: Axis Bank Magnus Credit Card travel and stay benefits page (lounge access section)
-    url: https://www.axis.bank.in/cards/credit-card/axis-bank-magnus-credit-card/travel-stay
-    publisher: Axis Bank
-    source_type: bank
-    retrieved_at: 2026-11-14
-
-  - key: axis-magnus-tnc-revision-pdf
-    name: Revision of MAGNUS Credit Card Terms and Conditions (PDF, effective 28-08-2026, lounge access
-      guidelines)
-    url: https://campaign.axis.bank.in/generic/terms-and-conditions-magnus.pdf
-    publisher: Axis Bank
-    source_type: bank
-    retrieved_at: 2026-11-14
-
-  - key: axis-magnus-domestic-lounge-tnc-pdf
-    name: Terms and Conditions for Unlimited Domestic lounge access on Axis Bank Magnus Credit Card (PDF,
-      2021)
-    url: https://www.axis.bank.in/docs/default-source/magnus-card/magnus_domestic_lounge_tnc.pdf
-    publisher: Axis Bank
-    source_type: bank
-    retrieved_at: 2026-11-14
-
-  - key: axis-lounge-program-pdf
-    name: Axis Bank Credit Cards Domestic Airport Lounge Access Program (PDF, dated 16 April 2026)
-    url: https://www.axis.bank.in/docs/default-source/default-document-library/axis-bank-airport-lounge-access-program.pdf
-    publisher: Axis Bank
-    source_type: bank
-    retrieved_at: 2026-11-14
-
-  - key: hdfc-infinia-page
-    name: HDFC Bank INFINIA Metal Edition credit card page
-    url: https://www.hdfc.bank.in/credit-cards/infinia-credit-card
-    publisher: HDFC Bank
-    source_type: bank
-    retrieved_at: 2026-11-14
-
-  - key: hdfc-infinia-lounge-pdf
-    name: HDFC Bank Infinia Airport Lounge Access Program (PDF)
-    url: https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/infinia-credit-card/airport-lounge-access-program-30sep2025.pdf
-    publisher: HDFC Bank
-    source_type: bank
-    retrieved_at: 2026-11-14
-
-  - key: hdfc-dcb-page
-    name: HDFC Bank Diners Club Black Metal Edition credit card page
-    url: https://www.hdfc.bank.in/credit-cards/diners-club-black-metal-edition-credit-card
-    publisher: HDFC Bank
-    source_type: bank
-    retrieved_at: 2026-11-14
-
-  - key: hdfc-dcb-lounge-tnc-pdf
-    name: HDFC Bank Diners Club complimentary lounge access terms (PDF, dated 08.12.2025)
-    url: https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/diners-club-black-credit-card/pdfs/lounge-tnc.pdf
-    publisher: HDFC Bank
-    source_type: bank
-    retrieved_at: 2026-11-14
-
-  - key: hdfc-regalia-gold-page
-    name: HDFC Bank Regalia Gold credit card page
-    url: https://www.hdfc.bank.in/credit-cards/regalia-gold-credit-card
-    publisher: HDFC Bank
-    source_type: bank
-    retrieved_at: 2026-11-14
-
-  - key: hdfc-regalia-gold-lounge-pdf
-    name: Domestic Airport Lounge Access Program for Regalia Gold Credit Cards (PDF)
-    url: https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/regalia-gold-credit-card/pdfs/lounge-t-and-cs-and-list-Regalia-Gold.pdf
-    publisher: HDFC Bank
-    source_type: bank
-    retrieved_at: 2026-11-14
-
-  - key: hdfc-infinia-lounge-list
-    name: HDFC Bank Infinia participating lounges in India (lms.hoi.in list linked from HDFC's Infinia lounge PDF)
-    url: https://lms.hoi.in/lounge-list/hdfc-infinia
-    source_type: bank
-    retrieved_at: 2026-11-14
-
-  - key: sbi-lounge-benefits-page
-    name: SBI Card airport lounge access page (participating lounges w.e.f. 10 Jan 2026)
-    url: https://www.sbicard.com/en/personal/benefits/airport-lounge-access.page
-    publisher: SBI Card
-    source_type: bank
-    retrieved_at: 2026-11-14
-
-  - key: sbi-lounge-revision-pdf
-    name: SBI Card Domestic Airport Lounge Access Program, revision w.e.f. 10 Jan 2026 (PDF)
-    url: https://www.sbicard.com/sbi-card-en/assets/docs/pdf/lounge-benefits.pdf
-    publisher: SBI Card
-    source_type: bank
-    retrieved_at: 2026-11-14
-
-  - key: sbi-elite-page
-    name: SBI Card ELITE product page
-    url: https://www.sbicard.com/en/personal/credit-cards/lifestyle/sbi-card-elite.page
-    publisher: SBI Card
-    source_type: bank
-    retrieved_at: 2026-11-14
-
-  - key: sbi-elite-brochure
-    name: SBI Card ELITE e-brochure (PDF)
-    url: https://www.sbicard.com/sbi-card-en/assets/docs/pdf/personal/credit-cards/lifestyle/sbi-card-elite/E-Brochure_FINAL.pdf
-    publisher: SBI Card
-    source_type: bank
-    retrieved_at: 2026-11-14
-
-  - key: sbi-prime-page
-    name: SBI Card PRIME product page
-    url: https://www.sbicard.com/en/personal/credit-cards/rewards/sbi-card-prime.page
-    publisher: SBI Card
-    source_type: bank
-    retrieved_at: 2026-11-14
-
-  - key: sbi-prime-brochure
-    name: SBI Card PRIME web brochure (PDF)
-    url: https://www.sbicard.com/sbi-card-en/assets/docs/pdf/personal/credit-cards/rewards/sbi-card-prime/prime-web-brochure.pdf
-    publisher: SBI Card
-    source_type: bank
-    retrieved_at: 2026-11-14
-
-  - key: sbi-miles-elite-page
-    name: SBI Card MILES ELITE product page
-    url: https://www.sbicard.com/en/personal/credit-cards/sbi-card-miles-elite.html
-    publisher: SBI Card
-    source_type: bank
-    retrieved_at: 2026-11-14
-
-  - key: sbi-miles-elite-tnc
-    name: SBI Card MILES ELITE terms and conditions (PDF, section 14 Priority Pass)
-    url: https://www.sbicard.com/sbi-card-en/assets/docs/pdf/tnc/sbi-card-miles-elite-tnc.pdf
-    publisher: SBI Card
-    source_type: bank
-    retrieved_at: 2026-11-14
-
-  - key: axis-atlas-page
-    name: Axis Bank Atlas credit card page
-    url: https://www.axis.bank.in/cards/credit-card/axis-bank-atlas-credit-card
-    publisher: Axis Bank
-    source_type: bank
-    retrieved_at: 2026-11-14
-
-  - key: axis-atlas-tnc-pdf
-    name: Terms and conditions of features of Axis Bank Atlas credit card (PDF)
-    url: https://www.axis.bank.in/docs/default-source/default-document-library/credit-cards/terms-and-conditions-of-features-of-axis-bank-atlas-credit-card.pdf
-    publisher: Axis Bank
-    source_type: bank
-    retrieved_at: 2026-11-14
-
-  - key: priority-pass-blr17
-    name: Priority Pass, T1 Lounge (Kerbside), Bengaluru
-    url: https://www.prioritypass.com/en-GB/lounges/india/kempegowda-international/blr17-t1-lounge-kerbside
-    publisher: Priority Pass
-    source_type: network_program
-    retrieved_at: 2026-11-14
-
-  - key: priority-pass-blr11
-    name: Priority Pass, 080 Domestic Lounge (T1, opposite gate 34), Bengaluru
-    url: https://www.prioritypass.com/en-GB/lounges/india/kempegowda-international/blr11-080-domestic-lounge
-    publisher: Priority Pass
-    source_type: network_program
-    retrieved_at: 2026-11-14
-
-  - key: priority-pass-blr8
-    name: Priority Pass, 080 Domestic Lounge (T1, level 2), Bengaluru
-    url: https://www.prioritypass.com/en-GB/lounges/india/kempegowda-international/blr8-080-domestic-lounge
-    publisher: Priority Pass
-    source_type: network_program
-    retrieved_at: 2026-11-14
-
-  - key: priority-pass-blr10
-    name: Priority Pass, 080 International Lounge (T2), Bengaluru
-    url: https://www.prioritypass.com/en-GB/lounges/india/kempegowda-international/blr10-080-international-lounge
-    publisher: Priority Pass
-    source_type: network_program
-    retrieved_at: 2026-11-14
-
-  - key: priority-pass-blr12
-    name: Priority Pass, 080 Arrival Lounge (T2), Bengaluru
-    url: https://www.prioritypass.com/en-GB/lounges/india/kempegowda-international/blr12-080-arrival-lounge
-    publisher: Priority Pass
-    source_type: network_program
-    retrieved_at: 2026-11-14
-
-  - key: priority-pass-blr9
-    name: Priority Pass, 080 Lounge (Domestic T2), Bengaluru
-    url: https://www.prioritypass.com/en-GB/lounges/india/kempegowda-international/blr9-080-lounge-domestic-t2
-    publisher: Priority Pass
-    source_type: network_program
-    retrieved_at: 2026-11-14
-
-  - key: hyd-airport-lounges
-    name: Rajiv Gandhi International Airport lounges page
-    url: https://www.hyderabad.aero/rgia/airport-facilities/lounges
-    publisher: GMR Hyderabad International Airport
-    source_type: official_airport
-    retrieved_at: 2026-11-14
-
-  - key: priority-pass-hyd8
-    name: Priority Pass, Encalm Lounge (domestic), Hyderabad
-    url: https://www.prioritypass.com/en-GB/lounges/india/rajiv-gandhi-international/hyd8-encalm-lounge
-    publisher: Priority Pass
-    source_type: network_program
-    retrieved_at: 2026-11-14
-
-  - key: priority-pass-hyd4
-    name: Priority Pass, Encalm Lounge (international), Hyderabad
-    url: https://www.prioritypass.com/en-GB/lounges/india/rajiv-gandhi-international/hyd4-encalm-lounge
-    publisher: Priority Pass
-    source_type: network_program
-    retrieved_at: 2026-11-14
-
-  - key: encalm-prive-hyd
-    name: Encalm Privé Hyderabad page
-    url: https://encalm.com/services/encalmprivehyd
-    publisher: Encalm
-    source_type: lounge_operator
-    retrieved_at: 2026-11-14
-
-  - key: icici-emeralde-page
-    name: ICICI Bank Emeralde Credit Card page
-    url: https://www.icici.bank.in/personal-banking/cards/credit-card/emeralde-credit-card
-    publisher: ICICI Bank
-    source_type: bank
-    retrieved_at: 2026-11-14
-
-  - key: icici-sapphiro-page
-    name: ICICI Bank Sapphiro Credit Card page
-    url: https://www.icici.bank.in/personal-banking/cards/credit-card/sapphiro-card
-    publisher: ICICI Bank
-    source_type: bank
-    retrieved_at: 2026-11-14
-
-  - key: icici-rubyx-page
-    name: ICICI Bank Rubyx Credit Card page
-    url: https://www.icici.bank.in/personal-banking/cards/credit-card/rubyx-credit-card
-    publisher: ICICI Bank
-    source_type: bank
-    retrieved_at: 2026-11-14
-
-  - key: icici-mitc-pdf
-    name: ICICI Bank Credit Card Most Important Terms and Conditions (MITC), last updated Nov 6th, 2026
-    url: https://www.icici.bank.in/content/dam/icicibank/india/managed-assets/revamp-page-images/docs/pdf/mitc_cc.pdf
-    publisher: ICICI Bank
-    source_type: bank
-    retrieved_at: 2026-11-14
-
-  - key: icici-lounge-criteria-page
-    name: ICICI Bank "Changes to Credit Card Features and Charges" page (domestic lounge spend criteria)
-    url: https://www.icici.bank.in/personal-banking/cards/credit-card/upcoming-changes-features-and-charges
-    publisher: ICICI Bank
-    source_type: bank
-    retrieved_at: 2026-11-14
-
-  - key: icici-domestic-lounge-list-pdf
-    name: ICICI Bank Credit Cards Domestic Airport Lounge List (PDF, last updated November 2026)
-    url: https://www.icici.bank.in/content/dam/icicibank/india/managed-assets/revamp-page-images/docs/pdf/domestic_consolidated_lounge_list-1.pdf
-    publisher: ICICI Bank
-    source_type: bank
-    retrieved_at: 2026-11-14
-
-  - key: icici-priority-pass-tnc
-    name: ICICI Bank Priority Pass (International Lounge Access Programme) terms and conditions
-    url: https://www.icici.bank.in/personal-banking/cards/credit-card/experience/priority-pass-tnc
-    publisher: ICICI Bank
-    source_type: bank
-    retrieved_at: 2026-11-14
-
-  - key: kotak-white-reserve-page
-    name: Kotak White Reserve Credit Card page
-    url: https://www.kotak.bank.in/en/personal-banking/cards/credit-cards/white-reserve-credit-card.html
-    publisher: Kotak Mahindra Bank
-    source_type: bank
-    retrieved_at: 2026-11-14
-
-  - key: kotak-white-reserve-lounge-program
-    name: Kotak White Reserve Credit Card lounge programme page
-    url: https://www.kotak.bank.in/en/personal-banking/cards/credit-cards/white-reserve-credit-card/lounge-program.html
-    publisher: Kotak Mahindra Bank
-    source_type: bank
-    retrieved_at: 2026-11-14
-
-  - key: kotak-solitaire-page
-    name: Kotak Solitaire Credit Card page
-    url: https://www.kotak.bank.in/en/personal-banking/cards/credit-cards/kotak-solitaire-credit-card.html
-    publisher: Kotak Mahindra Bank
-    source_type: bank
-    retrieved_at: 2026-11-14
-
-  - key: kotak-solitaire-lounge-program
-    name: Kotak Solitaire Credit Card lounge programme page
-    url: https://www.kotak.bank.in/en/personal-banking/cards/credit-cards/kotak-solitaire-credit-card/lounge-program.html
-    publisher: Kotak Mahindra Bank
-    source_type: bank
-    retrieved_at: 2026-11-14
-
-  - key: kotak-solitaire-tc-pdf
-    name: Kotak Solitaire Credit Card detailed terms and conditions (PDF)
-    url: https://images.kotak.bank.in/bank/mailers/2026/files/detailed-tc-kotak-solitaire-cc_07_04_2026_Final.pdf
-    publisher: Kotak Mahindra Bank
-    source_type: bank
-    retrieved_at: 2026-11-14
-
-  - key: kotak-air-plus-page
-    name: Kotak Air+ Credit Card page
-    url: https://www.kotak.bank.in/en/personal-banking/cards/credit-cards/kotak-air-plus-credit-card.html
-    publisher: Kotak Mahindra Bank
-    source_type: bank
-    retrieved_at: 2026-11-14
-
-  - key: kotak-air-plus-tc-pdf
-    name: Kotak Air+ Credit Card terms and conditions (PDF)
-    url: https://images.kotak.bank.in/bank/mailers/2025/files/DetailedT&CKotakAir+CreditCard.pdf
-    publisher: Kotak Mahindra Bank
-    source_type: bank
-    retrieved_at: 2026-11-14
-
-  - key: kotak-domestic-lounge-list-pdf
-    name: Kotak Credit Cards India Lounge Programme, participating lounges by card set (PDF, undated)
-    url: https://images.kotak.bank.in/bank/mailers/2022/files/Kotak%20Domestic%20Lounge%20List.pdf
-    publisher: Kotak Mahindra Bank
-    source_type: bank
-    retrieved_at: 2026-11-14
-
-  - key: kotak-lounge-tc-pdf
-    name: Kotak Credit Cards Complimentary Airport Lounge Access Program terms and conditions (Lounge MITC,
-      PDF)
-    url: https://images.kotak.bank.in/bank/mailers/2023/files/Lounge%20MITC%2012-5%20Revised.pdf
-    publisher: Kotak Mahindra Bank
-    source_type: bank
-    retrieved_at: 2026-11-14
-
-  - key: bom-airport-lounges
-    name: CSMIA Mumbai airport official Lounges page
-    url: https://csmia-mumbai.adaniairports.com/en/airport-services/lounges
-    publisher: Adani Airport Holdings (CSMIA)
-    source_type: official_airport
-    retrieved_at: 2026-11-14
-
-  - key: jai-airport-lounges
-    name: Jaipur International Airport official Lounges page
-    url: https://jaipur.adaniairports.com/en/airport-services/lounges
-    publisher: Adani Airport Holdings (Jaipur)
-    source_type: official_airport
-    retrieved_at: 2026-11-14
-
-  - key: pp-bom-bom21-adani-lounge
-    name: Priority Pass lounge page - Adani Lounge, BOM Terminal 1B
-    url: https://www.prioritypass.com/en-GB/lounges/india/chhatrapati-shivaji-international/bom21-adani-lounge
-    publisher: Priority Pass
-    source_type: network_program
-    retrieved_at: 2026-11-14
-
-  - key: pp-bom-bom13-travel-club
-    name: Priority Pass lounge page - Travel Club, BOM Terminal 1
-    url: https://www.prioritypass.com/en-GB/lounges/india/chhatrapati-shivaji-international/bom13-travel-club
-    publisher: Priority Pass
-    source_type: network_program
-    retrieved_at: 2026-11-14
-
-  - key: pp-bom-bom10-travel-club-t2
-    name: Priority Pass lounge page - Travel Club, BOM Terminal 2
-    url: https://www.prioritypass.com/en-GB/lounges/india/chhatrapati-shivaji-international/bom10-travel-club
-    publisher: Priority Pass
-    source_type: network_program
-    retrieved_at: 2026-11-14
-
-  - key: pp-bom-bom16-aviserv-east
-    name: Priority Pass lounge page - Aviserv Lounge (East), BOM Terminal 2
-    url: https://www.prioritypass.com/en-GB/lounges/india/mumbai-chattrapathi-shivaji/bom16-aviserv-lounge-east
-    publisher: Priority Pass
-    source_type: network_program
-    retrieved_at: 2026-11-14
-
-  - key: pp-bom-bom27-aviserv-west
-    name: Priority Pass lounge page - Aviserv Lounge - West, BOM Terminal 2
-    url: https://www.prioritypass.com/en-GB/lounges/india/chhatrapati-shivaji-international/bom27-aviserv-lounge-west
-    publisher: Priority Pass
-    source_type: network_program
-    retrieved_at: 2026-11-14
-
-  - key: pp-bom-bom26-adani-silver
-    name: Priority Pass lounge page - Adani Silver Lounge, BOM Terminal 2
-    url: https://www.prioritypass.com/en-GB/lounges/india/chhatrapati-shivaji-international/bom26-adani-silver-lounge
-    publisher: Priority Pass
-    source_type: network_program
-    retrieved_at: 2026-11-14
-
-  - key: pp-bom-bom20-adani-silver-international
-    name: Priority Pass lounge page - Adani Silver International Lounge, BOM Terminal 2
-    url: https://www.prioritypass.com/en-GB/lounges/india/chhatrapati-shivaji-international/bom20-adani-lounge-east
-    publisher: Priority Pass
-    source_type: network_program
-    retrieved_at: 2026-11-14
-
-  - key: pp-bom-bom24s-meghavi-domestic
-    name: Priority Pass lounge page - Meghavi Air Spa Lounge (domestic), BOM Terminal 2
-    url: https://www.prioritypass.com/en-GB/lounges/india/chhatrapati-shivaji-international/bom24s-meghavi-air-spa-lounge
-    publisher: Priority Pass
-    source_type: network_program
-    retrieved_at: 2026-11-14
-
-  - key: pp-bom-bom25s-meghavi-intl
-    name: Priority Pass lounge page - Meghavi Air Spa Lounge - Intl, BOM Terminal 2 (es-LA locale)
-    url: https://www.prioritypass.com/es-LA/lounges/india/chhatrapati-shivaji-international/bom25s-meghavi-air-spa-lounge-intl
-    publisher: Priority Pass
-    source_type: network_program
-    retrieved_at: 2026-11-14
-
-  - key: pp-jai-jai1-adani-lounge
-    name: Priority Pass lounge page - Adani Lounge, JAI Terminal 2
-    url: https://www.prioritypass.com/en-GB/lounges/india/jaipur-international/jai1-adani-lounge
-    publisher: Priority Pass
-    source_type: network_program
-    retrieved_at: 2026-11-14
-
-  - key: encalm-lounge-page
-    name: Encalm Lounge service page (all Encalm Lounge locations, walk-in prices)
-    url: https://encalm.com/services/encalmlounge
-    publisher: Encalm Hospitality
-    source_type: lounge_operator
-    retrieved_at: 2026-11-14
-
-  - key: encalm-prive-page
-    name: Encalm Prive Delhi page
-    url: https://encalm.com/services/encalmprive
-    publisher: Encalm Hospitality
-    source_type: lounge_operator
-    retrieved_at: 2026-11-14
-
-  - key: encalm-transit-delhi-page
-    name: Transit by Encalm (Nap & Shower Rooms) Delhi page
-    url: https://encalm.com/services/transit-lounge-delhi
-    publisher: Encalm Hospitality
-    source_type: lounge_operator
-    retrieved_at: 2026-11-14
-
-  - key: priority-pass-del12
-    name: Priority Pass lounge page DEL12 Encalm Lounge, Terminal 1D
-    url: https://www.prioritypass.com/lounges/india/new-delhi-indira-gandhi-intl/del12-encalm-lounge
-    publisher: Priority Pass
-    source_type: network_program
-    retrieved_at: 2026-11-14
-
-  - key: priority-pass-del14
-    name: Priority Pass lounge page DEL14 Domestic Lounge - New Delhi T3
-    url: https://www.prioritypass.com/en-GB/lounges/india/indira-gandhi-international/del14-domestic-lounge-new-delhi-t3
-    publisher: Priority Pass
-    source_type: network_program
-    retrieved_at: 2026-11-14
-
-  - key: priority-pass-del15
-    name: Priority Pass lounge page DEL15 Encalm Lounge, Terminal 3 International
-    url: https://prioritypass.com/lounges/india/new-delhi-indira-gandhi-intl/del15-international-lounge---t3
-    publisher: Priority Pass
-    source_type: network_program
-    retrieved_at: 2026-11-14
-
-  - key: priority-pass-del18
-    name: Priority Pass lounge page DEL18 Encalm Lounge - Delhi Domestic T2
-    url: https://www.prioritypass.com/lounges/india/new-delhi-indira-gandhi-intl/del18-encalm-lounge
-    publisher: Priority Pass
-    source_type: network_program
-    retrieved_at: 2026-11-14
-
-  - key: priority-pass-del19
-    name: Priority Pass lounge page DEL19 Encalm Lounge - Delhi Domestic T3
-    url: https://www.prioritypass.com/en-GB/lounges/india/indira-gandhi-international/del19-encalm-lounge-delhi-domestic-t3
-    publisher: Priority Pass
-    source_type: network_program
-    retrieved_at: 2026-11-14
-
-  - key: priority-pass-del20
-    name: Priority Pass lounge page DEL20 Encalm Lounge - DEL Arrivals, Terminal 3
-    url: https://www.prioritypass.com/en-GB/lounges/india/indira-gandhi-international/del20-encalm-lounge-del-arrivals
-    publisher: Priority Pass
-    source_type: network_program
-    retrieved_at: 2026-11-14
-
-  - key: priority-pass-maa6
-    name: Priority Pass lounge page, Travel Club, Chennai Terminal 1 (opposite Gate 5)
-    url: https://www.prioritypass.com/en-GB/lounges/india/chennai-international/maa6-travel-club
-    publisher: Priority Pass
-    source_type: network_program
-    retrieved_at: 2026-11-14
-
-  - key: priority-pass-maa10
-    name: Priority Pass lounge page, Travel Club, Chennai Terminal 1 (towards Gate 1)
-    url: https://www.prioritypass.com/en-GB/lounges/india/chennai-international/maa10-travel-club
-    publisher: Priority Pass
-    source_type: network_program
-    retrieved_at: 2026-11-14
-
-  - key: priority-pass-maa11
-    name: Priority Pass lounge page, Travel Club, Chennai Terminal 2 (international)
-    url: https://www.prioritypass.com/en-GB/lounges/india/chennai-international/maa11-travel-club
-    publisher: Priority Pass
-    source_type: network_program
-    retrieved_at: 2026-11-14
-
-  - key: priority-pass-maa12
-    name: Priority Pass lounge page, Travel Club, Chennai Terminal 4
-    url: https://www.prioritypass.com/en-GB/lounges/india/chennai-international/maa12-travel-club
-    publisher: Priority Pass
-    source_type: network_program
-    retrieved_at: 2026-11-14
-
-  - key: priority-pass-cok2
-    name: Priority Pass lounge page, Earth Lounge, Cochin Terminal 3
-    url: https://www.prioritypass.com/en-GB/lounges/india/cochin-international/cok2-earth-lounge
-    publisher: Priority Pass
-    source_type: network_program
-    retrieved_at: 2026-11-14
-
-  - key: priority-pass-cok5
-    name: Priority Pass lounge page, Travel Club Lounge, Cochin Terminal 1
-    url: https://www.prioritypass.com/en-GB/lounges/india/cochin-international/cok5-travel-club-lounge-cok-domestic
-    publisher: Priority Pass
-    source_type: network_program
-    retrieved_at: 2026-11-14
-
-  - key: 0484-aero-lounge-site
-    name: 0484 Aero Lounge website (linked from the CIAL home page)
-    url: https://0484aerolounge.com/
-    publisher: Balaji Caterers
-    source_type: lounge_operator
-    retrieved_at: 2026-11-14
-
-  - key: hdfc-bank-regalia-classic-source
-    name: 'HDFC Regalia (classic): lounge benefit page cited by a tracker (hdfc.bank.in)'
-    url: https://www.hdfc.bank.in/credit-cards/regalia-credit-card
-    source_type: bank
-    retrieved_at: '2026-11-14'
-
-  - key: hdfc-bank-diners-club-privilege-source
-    name: 'HDFC Diners Club Privilege: lounge benefit page cited by a tracker (hdfc.bank.in)'
-    url: https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/diners-privilege-credit-card/pdf/diners-privilege-update-faq-and-tnc.pdf
-    source_type: bank
-    retrieved_at: '2026-11-14'
-
-  - key: hdfc-bank-millennia-source
-    name: 'HDFC Millennia: lounge benefit page cited by a tracker (hdfc.bank.in)'
-    url: https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/millennia-credit-card/pdf/lounge-voucher-on-millennia-credit-card.pdf
-    source_type: bank
-    retrieved_at: '2026-11-14'
-
-  - key: hdfc-bank-tata-neu-infinity-source
-    name: 'HDFC Tata Neu Infinity: lounge benefit page cited by a tracker (hdfc.bank.in)'
-    url: https://www.hdfc.bank.in/credit-cards/tata-neu-infinity-hdfc-bank-credit-card
-    source_type: bank
-    retrieved_at: '2026-11-14'
-
-  - key: hdfc-bank-tata-neu-plus-source
-    name: 'HDFC Tata Neu Plus: lounge benefit page cited by a tracker (hdfc.bank.in)'
-    url: https://www.hdfc.bank.in/credit-cards/tata-neu-plus-hdfc-bank-credit-card
-    source_type: bank
-    retrieved_at: '2026-11-14'
-
-  - key: hdfc-bank-marriott-bonvoy-source
-    name: 'HDFC Marriott Bonvoy: lounge benefit page cited by a tracker (hdfc.bank.in)'
-    url: https://www.hdfc.bank.in/credit-cards/marriott-bonvoy-credit-card
-    source_type: bank
-    retrieved_at: '2026-11-14'
-
-  - key: axis-bank-reserve-source
-    name: 'Axis Reserve: lounge benefit page cited by a tracker (axis.bank.in)'
-    url: https://www.axis.bank.in/cards/credit-card/reserve-credit-card/limitless-comfort
-    source_type: bank
-    retrieved_at: '2026-11-14'
-
-  - key: axis-bank-select-source
-    name: 'Axis Select: lounge benefit page cited by a tracker (axis.bank.in)'
-    url: https://www.axis.bank.in/retail/cards/credit-card/axis-bank-select-credit-card
-    source_type: bank
-    retrieved_at: '2026-11-14'
-
-  - key: icici-bank-emeralde-private-metal-source
-    name: 'ICICI Emeralde Private Metal: lounge benefit page cited by a tracker (icici.bank.in)'
-    url: https://www.icici.bank.in/personal-banking/cards/credit-card/emeralde-private-metal-credit-card
-    source_type: bank
-    retrieved_at: '2026-11-14'
-
-  - key: icici-bank-times-black-source
-    name: 'ICICI Times Black: lounge benefit page cited by a tracker (icici.bank.in)'
-    url: https://www.icici.bank.in/personal-banking/cards/credit-card/times-black-icici-credit-card
-    source_type: bank
-    retrieved_at: '2026-11-14'
-
-  - key: icici-bank-coral-source
-    name: 'ICICI Coral: lounge benefit page cited by a tracker (icici.bank.in)'
-    url: https://www.icici.bank.in/personal-banking/cards/credit-card/coral-credit-card
-    source_type: bank
-    retrieved_at: '2026-11-14'
-
-  - key: icici-bank-adani-one-signature-source
-    name: 'ICICI Adani One Signature: lounge benefit page cited by a tracker (icici.bank.in)'
-    url: https://www.icici.bank.in/personal-banking/cards/credit-card/adani-icici-credit-card/signature-credit-card
-    source_type: bank
-    retrieved_at: '2026-11-14'
-
-  - key: icici-bank-makemytrip-icici-source
-    name: 'ICICI MakeMyTrip ICICI: lounge benefit page cited by a tracker (icici.bank.in)'
-    url: https://www.icici.bank.in/personal-banking/cards/credit-card/makemytrip/makemytrip-icici-bank-credit-card
-    source_type: bank
-    retrieved_at: '2026-11-14'
-
-  - key: sbi-card-aurum-source
-    name: 'SBI Card Aurum: lounge benefit page cited by a tracker (cardinsider.com)'
-    url: https://cardinsider.com/sbi-card/sbi-credit-cards-for-airport-lounge-access/
-    source_type: secondary
-    retrieved_at: '2026-11-14'
-
-  - key: sbi-card-miles-prime-source
-    name: 'SBI Card Miles Prime: lounge benefit page cited by a tracker (sbicard.com)'
-    url: https://www.sbicard.com/en/blog/detail/miles-blog-1
-    source_type: bank
-    retrieved_at: '2026-11-14'
-
-  - key: sbi-card-bpcl-octane-source
-    name: 'SBI Card BPCL Octane: lounge benefit page cited by a tracker (sbicard.com)'
-    url: https://www.sbicard.com/sbi-card-en/assets/docs/pdf/loungebenefits.pdf
-    source_type: bank
-    retrieved_at: '2026-11-14'
-
-  - key: american-express-platinum-travel-source
-    name: 'American Express Platinum Travel benefits and lounge terms'
-    url: https://www.americanexpress.com/in/benefits/platinum-travel-credit-card/index.html
-    source_type: bank
-    retrieved_at: '2026-12-18'
-
-  - key: american-express-platinum-reserve-source
-    name: 'American Express Platinum Reserve: lounge benefit page cited by a tracker (americanexpress.com)'
-    url: https://www.americanexpress.com/in/credit-cards/platinum-reserve-credit-card/
-    source_type: bank
-    retrieved_at: '2026-11-14'
-
-  - key: american-express-platinum-charge-source
-    name: 'American Express Platinum (charge): lounge benefit page cited by a tracker (americanexpress.com)'
-    url: https://www.americanexpress.com/in/benefits/the-platinum-card/
-    source_type: bank
-    retrieved_at: '2026-11-14'
-
-  - key: hsbc-premier-source
-    name: 'HSBC India Premier: lounge benefit page cited by a tracker (hsbc.co.in)'
-    url: https://www.hsbc.co.in/credit-cards/products/premier/
-    source_type: bank
-    retrieved_at: '2026-11-14'
-
-  - key: hsbc-travelone-source
-    name: 'HSBC India TravelOne: lounge benefit page cited by a tracker (hsbc.co.in)'
-    url: https://www.hsbc.co.in/credit-cards/products/travelone/
-    source_type: bank
-    retrieved_at: '2026-11-14'
-
-  - key: hsbc-live-plus-source
-    name: 'HSBC India Live+: lounge benefit page cited by a tracker (hsbc.co.in)'
-    url: https://www.hsbc.co.in/credit-cards/products/live-plus/
-    source_type: bank
-    retrieved_at: '2026-11-14'
-
-  - key: kotak-mahindra-bank-white-source
-    name: 'Kotak White: lounge benefit page cited by a tracker (kotak.bank.in)'
-    url: https://www.kotak.bank.in/en/personal-banking/cards/credit-cards/white-credit-card/lounge-program.html
-    source_type: bank
-    retrieved_at: '2026-11-14'
-
-  - key: kotak-mahindra-bank-privy-league-signature-source
-    name: 'Kotak Privy League Signature: lounge benefit page cited by a tracker (kotak.bank.in)'
-    url: https://www.kotak.bank.in/content/dam/Kotak/gsfcfiles/credit-cards/lounge-access-tnc.pdf
-    source_type: bank
-    retrieved_at: '2026-11-14'
-
-  - key: kotak-mahindra-bank-royale-signature-source
-    name: 'Kotak Royale Signature: lounge benefit page cited by a tracker (kotak.bank.in)'
-    url: https://www.kotak.bank.in/en/personal-banking/cards/credit-cards/royale-signature-credit-card.html
-    source_type: bank
-    retrieved_at: '2026-11-14'
-
-  - key: kotak-mahindra-bank-zen-signature-source
-    name: 'Kotak Zen Signature: lounge benefit page cited by a tracker (kotak.bank.in)'
-    url: https://www.kotak.bank.in/en/personal-banking/cards/credit-cards/zen-signature-credit-card.html
-    source_type: bank
-    retrieved_at: '2026-11-14'
-
-  - key: au-small-finance-bank-zenith-plus-source
-    name: 'AU Small Finance Bank Zenith+: lounge benefit page cited by a tracker (au.bank.in)'
-    url: https://www.au.bank.in/content/dam/aubank/in/en/pdf/zenith-plus-credit-card/au-small-finance-bank-cc-airport-lounge-terms-conditions.pdf
-    source_type: bank
-    retrieved_at: '2026-11-14'
-
-  - key: au-small-finance-bank-zenith-source
-    name: 'AU Small Finance Bank Zenith: lounge benefit page cited by a tracker (au.bank.in)'
-    url: https://www.au.bank.in/pdf/zenith-credit-card/revision-of-usage-terms-and-conditions_jan_25-4.pdf
-    source_type: bank
-    retrieved_at: '2026-11-14'
-
-  - key: au-small-finance-bank-ixigo-au-source
-    name: 'AU Small Finance Bank ixigo AU: lounge benefit page cited by a tracker (cardinsider.com)'
-    url: https://cardinsider.com/au-bank/au-bank-credit-cards-for-airport-lounge-access/
-    source_type: secondary
-    retrieved_at: '2026-11-14'
-
-  - key: indusind-bank-tiger-source
-    name: 'IndusInd Bank Tiger: lounge benefit page cited by a tracker (indusind.bank.in)'
-    url: https://www.indusind.bank.in/in/en/personal/cards/credit-card/tiger-credit-card.html
-    source_type: bank
-    retrieved_at: '2026-11-14'
-
-  - key: indusind-bank-legend-source
-    name: 'IndusInd Bank Legend: lounge benefit page cited by a tracker (indusind.bank.in)'
-    url: https://www.indusind.bank.in/in/en/personal/cards/credit-card/legend-credit-card.html
-    source_type: bank
-    retrieved_at: '2026-11-14'
-
-  - key: indusind-bank-pinnacle-source
-    name: 'IndusInd Bank Pinnacle: lounge benefit page cited by a tracker (livefromalounge.com)'
-    url: https://livefromalounge.com/indusind-bank-puts-a-price-on-lounge-access-effective-april-1-2026/
-    source_type: secondary
-    retrieved_at: '2026-11-14'
-
-  - key: yes-bank-marquee-source
-    name: 'Yes Bank Marquee: lounge benefit page cited by a tracker (yes.bank.in)'
-    url: https://www.yes.bank.in/sites/web/content/published/api/v1.1/assets/CONT23CDBE6F27E4444AA0A336DDB2885343/native/ybl_yes_bank_domestic_lounge_access.pdf?download=false
-    source_type: bank
-    retrieved_at: '2026-11-14'
-
-  - key: rbl-bank-world-safari-source
-    name: 'RBL Bank World Safari: lounge benefit page cited by a tracker (webassets.rbl.bank.in)'
-    url: https://webassets.rbl.bank.in/document/pdfs/terms-world-safari-card.pdf
-    source_type: bank
-    retrieved_at: '2026-11-14'
-
-  - key: rbl-bank-icon-source
-    name: 'RBL Bank Icon: lounge benefit page cited by a tracker (webassets.rbl.bank.in)'
-    url: https://webassets.rbl.bank.in/document/pdfs/cc-lounge-faq-july-2025.pdf
-    source_type: bank
-    retrieved_at: '2026-11-14'
-
-  - key: rbl-bank-insignia-preferred-banking-world-source
-    name: 'RBL Bank Insignia Preferred Banking World: lounge benefit page cited by a tracker (cardinsider.com)'
-    url: https://cardinsider.com/rbl-bank/rbl-credit-cards-for-airport-lounge-access/
-    source_type: secondary
-    retrieved_at: '2026-11-14'
-
-  - key: standard-chartered-ultimate-source
-    name: 'Standard Chartered Ultimate: lounge benefit page cited by a tracker (sc.bank.in)'
-    url: https://www.sc.bank.in/credit-cards/ultimate-card/
-    source_type: bank
-    retrieved_at: '2026-11-14'
-
-  - key: standard-chartered-easemytrip-source
-    name: 'Standard Chartered EaseMyTrip: lounge benefit page cited by a tracker (bankbazaar.com)'
-    url: https://www.bankbazaar.com/credit-card/standard-chartered-credit-card-lounge-access.html
-    source_type: secondary
-    retrieved_at: '2026-11-14'
-
-  - key: bobcard-eterna-eterna-fd-tiara-varunah-premium-source
-    name: 'BOBCARD (Bank of Baroda) Eterna / Eterna FD / Tiara / Varunah Premium: lounge benefit page cited
-      by a tracker (media.bobcard.co.in)'
-    url: https://media.bobcard.co.in/media/0aqczg5p/final-revision-in-charges-benefits-effective-july-202615.pdf
-    source_type: bank
-    retrieved_at: '2026-11-14'
-
-  - key: bobcard-premier-source
-    name: 'BOBCARD (Bank of Baroda) Premier: lounge benefit page cited by a tracker (bobcard.co.in)'
-    url: https://www.bobcard.co.in/credit-card-types/premier
-    source_type: bank
-    retrieved_at: '2026-11-14'
-
-  - key: idfc-first-bank-mayura-source
-    name: 'IDFC FIRST Bank Mayura: lounge benefit page cited by a tracker (idfcfirst.bank.in)'
-    url: https://www.idfcfirst.bank.in/credit-card/benefits/lounge-access
-    source_type: bank
-    retrieved_at: '2026-11-14'
-
-  - key: federal-bank-scapia-source
-    name: 'Federal Bank Scapia: lounge benefit page cited by a tracker (scapia.cards)'
-    url: https://www.scapia.cards/
-    source_type: bank
-    retrieved_at: '2026-11-14'
-
-  - key: federal-bank-celesta-source
-    name: 'Federal Bank Celesta: lounge benefit page cited by a tracker (cardinsider.com)'
-    url: https://cardinsider.com/blog/federal-bank-revises-airport-lounge-access-credit-cards/
-    source_type: secondary
-    retrieved_at: '2026-11-14'
-
-  - key: niyo-niyo-global-debit-credit-source
-    name: 'Niyo Niyo Global (debit / credit): lounge benefit page cited by a tracker (community.goniyo.com)'
-    url: https://community.goniyo.com/t/clarification-on-niyo-lounge-access/17817
-    source_type: bank
-    retrieved_at: '2026-11-14'
-
-  - key: jupiter-jupiter-edge-csb-rupay-source
-    name: 'Jupiter (CSB Bank) Jupiter Edge CSB RuPay: lounge benefit page cited by a tracker (jupiter.money)'
-    url: https://jupiter.money/edge-upi-terms-and-conditions/
-    source_type: bank
-    retrieved_at: '2026-11-14'
+- key: ourairports
+  name: OurAirports open data
+  url: https://github.com/davidmegginson/ourairports-data
+  publisher: OurAirports
+  source_type: bank
+  retrieved_at: 2026-11-13
+- key: del-official
+  name: Delhi Airport official website
+  url: https://www.newdelhiairport.in/
+  source_type: official_airport
+  retrieved_at: 2026-11-13
+- key: blr-official
+  name: Kempegowda International Airport Bengaluru official website
+  url: https://www.bengaluruairport.com/
+  source_type: official_airport
+  retrieved_at: 2026-11-13
+- key: hyd-official
+  name: Rajiv Gandhi International Airport official website
+  url: https://www.hyderabad.aero/
+  source_type: official_airport
+  retrieved_at: 2026-11-13
+- key: maa-aai
+  name: Chennai Airport page, Airports Authority of India
+  url: https://www.aai.aero/en/airports/chennai
+  publisher: Airports Authority of India
+  source_type: aai
+  retrieved_at: 2026-11-13
+- key: cok-official
+  name: Cochin International Airport official website
+  url: https://www.cial.aero/
+  source_type: official_airport
+  retrieved_at: 2026-11-13
+- key: jai-official
+  name: Jaipur International Airport official website
+  url: https://jaipur.adaniairports.com/
+  source_type: official_airport
+  retrieved_at: 2026-11-13
+- key: openstreetmap
+  name: OpenStreetMap
+  url: https://www.openstreetmap.org/copyright
+  publisher: OpenStreetMap contributors
+  source_type: bank
+  retrieved_at: 2026-11-14
+- key: axis-horizon-page
+  name: Axis Bank HORIZON Credit Card product page
+  url: https://www.axis.bank.in/cards/credit-card/axis-horizon-credit-card
+  publisher: Axis Bank
+  source_type: bank
+  retrieved_at: 2026-11-14
+- key: axis-horizon-tnc-pdf
+  name: Axis Bank HORIZON Credit Card Terms and Conditions (PDF, section 8 Complimentary
+    Lounge access)
+  url: https://www.axis.bank.in/docs/default-source/default-document-library/credit-cards/terms-and-conditions-for-horizon-credit-card.pdf
+  publisher: Axis Bank
+  source_type: bank
+  retrieved_at: 2026-11-14
+- key: axis-magnus-page
+  name: Axis Bank Magnus Credit Card product page
+  url: https://www.axis.bank.in/cards/credit-card/axis-bank-magnus-credit-card
+  publisher: Axis Bank
+  source_type: bank
+  retrieved_at: 2026-11-14
+- key: axis-magnus-travel-stay
+  name: Axis Bank Magnus Credit Card travel and stay benefits page (lounge access
+    section)
+  url: https://www.axis.bank.in/cards/credit-card/axis-bank-magnus-credit-card/travel-stay
+  publisher: Axis Bank
+  source_type: bank
+  retrieved_at: 2026-11-14
+- key: axis-magnus-tnc-revision-pdf
+  name: Revision of MAGNUS Credit Card Terms and Conditions (PDF, effective 28-08-2026,
+    lounge access guidelines)
+  url: https://campaign.axis.bank.in/generic/terms-and-conditions-magnus.pdf
+  publisher: Axis Bank
+  source_type: bank
+  retrieved_at: 2026-11-14
+- key: axis-magnus-domestic-lounge-tnc-pdf
+  name: Terms and Conditions for Unlimited Domestic lounge access on Axis Bank Magnus
+    Credit Card (PDF, 2021)
+  url: https://www.axis.bank.in/docs/default-source/magnus-card/magnus_domestic_lounge_tnc.pdf
+  publisher: Axis Bank
+  source_type: bank
+  retrieved_at: 2026-11-14
+- key: axis-lounge-program-pdf
+  name: Axis Bank Credit Cards Domestic Airport Lounge Access Program (PDF, dated
+    16 April 2026)
+  url: https://www.axis.bank.in/docs/default-source/default-document-library/axis-bank-airport-lounge-access-program.pdf
+  publisher: Axis Bank
+  source_type: bank
+  retrieved_at: 2026-11-14
+- key: hdfc-infinia-page
+  name: HDFC Bank INFINIA Metal Edition credit card page
+  url: https://www.hdfc.bank.in/credit-cards/infinia-credit-card
+  publisher: HDFC Bank
+  source_type: bank
+  retrieved_at: 2026-11-14
+- key: hdfc-infinia-lounge-pdf
+  name: HDFC Bank Infinia Airport Lounge Access Program (PDF)
+  url: https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/infinia-credit-card/airport-lounge-access-program-30sep2025.pdf
+  publisher: HDFC Bank
+  source_type: bank
+  retrieved_at: 2026-11-14
+- key: hdfc-dcb-page
+  name: HDFC Bank Diners Club Black Metal Edition credit card page
+  url: https://www.hdfc.bank.in/credit-cards/diners-club-black-metal-edition-credit-card
+  publisher: HDFC Bank
+  source_type: bank
+  retrieved_at: 2026-11-14
+- key: hdfc-dcb-lounge-tnc-pdf
+  name: HDFC Bank Diners Club complimentary lounge access terms (PDF, dated 08.12.2025)
+  url: https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/diners-club-black-credit-card/pdfs/lounge-tnc.pdf
+  publisher: HDFC Bank
+  source_type: bank
+  retrieved_at: 2026-11-14
+- key: hdfc-regalia-gold-page
+  name: HDFC Bank Regalia Gold credit card page
+  url: https://www.hdfc.bank.in/credit-cards/regalia-gold-credit-card
+  publisher: HDFC Bank
+  source_type: bank
+  retrieved_at: 2026-11-14
+- key: hdfc-regalia-gold-lounge-pdf
+  name: Domestic Airport Lounge Access Program for Regalia Gold Credit Cards (PDF)
+  url: https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/regalia-gold-credit-card/pdfs/lounge-t-and-cs-and-list-Regalia-Gold.pdf
+  publisher: HDFC Bank
+  source_type: bank
+  retrieved_at: 2026-11-14
+- key: hdfc-infinia-lounge-list
+  name: HDFC Bank Infinia participating lounges in India (lms.hoi.in list linked from
+    HDFC's Infinia lounge PDF)
+  url: https://lms.hoi.in/lounge-list/hdfc-infinia
+  source_type: bank
+  retrieved_at: 2026-11-14
+- key: sbi-lounge-benefits-page
+  name: SBI Card airport lounge access page (participating lounges w.e.f. 10 Jan 2026)
+  url: https://www.sbicard.com/en/personal/benefits/airport-lounge-access.page
+  publisher: SBI Card
+  source_type: bank
+  retrieved_at: 2026-11-14
+- key: sbi-lounge-revision-pdf
+  name: SBI Card Domestic Airport Lounge Access Program, revision w.e.f. 10 Jan 2026
+    (PDF)
+  url: https://www.sbicard.com/sbi-card-en/assets/docs/pdf/lounge-benefits.pdf
+  publisher: SBI Card
+  source_type: bank
+  retrieved_at: 2026-11-14
+- key: sbi-elite-page
+  name: SBI Card ELITE product page
+  url: https://www.sbicard.com/en/personal/credit-cards/lifestyle/sbi-card-elite.page
+  publisher: SBI Card
+  source_type: bank
+  retrieved_at: 2026-11-14
+- key: sbi-elite-brochure
+  name: SBI Card ELITE e-brochure (PDF)
+  url: https://www.sbicard.com/sbi-card-en/assets/docs/pdf/personal/credit-cards/lifestyle/sbi-card-elite/E-Brochure_FINAL.pdf
+  publisher: SBI Card
+  source_type: bank
+  retrieved_at: 2026-11-14
+- key: sbi-prime-page
+  name: SBI Card PRIME product page
+  url: https://www.sbicard.com/en/personal/credit-cards/rewards/sbi-card-prime.page
+  publisher: SBI Card
+  source_type: bank
+  retrieved_at: 2026-11-14
+- key: sbi-prime-brochure
+  name: SBI Card PRIME web brochure (PDF)
+  url: https://www.sbicard.com/sbi-card-en/assets/docs/pdf/personal/credit-cards/rewards/sbi-card-prime/prime-web-brochure.pdf
+  publisher: SBI Card
+  source_type: bank
+  retrieved_at: 2026-11-14
+- key: sbi-miles-elite-page
+  name: SBI Card MILES ELITE product page
+  url: https://www.sbicard.com/en/personal/credit-cards/sbi-card-miles-elite.html
+  publisher: SBI Card
+  source_type: bank
+  retrieved_at: 2026-11-14
+- key: sbi-miles-elite-tnc
+  name: SBI Card MILES ELITE terms and conditions (PDF, section 14 Priority Pass)
+  url: https://www.sbicard.com/sbi-card-en/assets/docs/pdf/tnc/sbi-card-miles-elite-tnc.pdf
+  publisher: SBI Card
+  source_type: bank
+  retrieved_at: 2026-11-14
+- key: axis-atlas-page
+  name: Axis Bank Atlas credit card page
+  url: https://www.axis.bank.in/cards/credit-card/axis-bank-atlas-credit-card
+  publisher: Axis Bank
+  source_type: bank
+  retrieved_at: 2026-11-14
+- key: axis-atlas-tnc-pdf
+  name: Terms and conditions of features of Axis Bank Atlas credit card (PDF)
+  url: https://www.axis.bank.in/docs/default-source/default-document-library/credit-cards/terms-and-conditions-of-features-of-axis-bank-atlas-credit-card.pdf
+  publisher: Axis Bank
+  source_type: bank
+  retrieved_at: 2026-11-14
+- key: priority-pass-blr17
+  name: Priority Pass, T1 Lounge (Kerbside), Bengaluru
+  url: https://www.prioritypass.com/en-GB/lounges/india/kempegowda-international/blr17-t1-lounge-kerbside
+  publisher: Priority Pass
+  source_type: network_program
+  retrieved_at: 2026-11-14
+- key: priority-pass-blr11
+  name: Priority Pass, 080 Domestic Lounge (T1, opposite gate 34), Bengaluru
+  url: https://www.prioritypass.com/en-GB/lounges/india/kempegowda-international/blr11-080-domestic-lounge
+  publisher: Priority Pass
+  source_type: network_program
+  retrieved_at: 2026-11-14
+- key: priority-pass-blr8
+  name: Priority Pass, 080 Domestic Lounge (T1, level 2), Bengaluru
+  url: https://www.prioritypass.com/en-GB/lounges/india/kempegowda-international/blr8-080-domestic-lounge
+  publisher: Priority Pass
+  source_type: network_program
+  retrieved_at: 2026-11-14
+- key: priority-pass-blr10
+  name: Priority Pass, 080 International Lounge (T2), Bengaluru
+  url: https://www.prioritypass.com/en-GB/lounges/india/kempegowda-international/blr10-080-international-lounge
+  publisher: Priority Pass
+  source_type: network_program
+  retrieved_at: 2026-11-14
+- key: priority-pass-blr12
+  name: Priority Pass, 080 Arrival Lounge (T2), Bengaluru
+  url: https://www.prioritypass.com/en-GB/lounges/india/kempegowda-international/blr12-080-arrival-lounge
+  publisher: Priority Pass
+  source_type: network_program
+  retrieved_at: 2026-11-14
+- key: priority-pass-blr9
+  name: Priority Pass, 080 Lounge (Domestic T2), Bengaluru
+  url: https://www.prioritypass.com/en-GB/lounges/india/kempegowda-international/blr9-080-lounge-domestic-t2
+  publisher: Priority Pass
+  source_type: network_program
+  retrieved_at: 2026-11-14
+- key: hyd-airport-lounges
+  name: Rajiv Gandhi International Airport lounges page
+  url: https://www.hyderabad.aero/rgia/airport-facilities/lounges
+  publisher: GMR Hyderabad International Airport
+  source_type: official_airport
+  retrieved_at: 2026-11-14
+- key: priority-pass-hyd8
+  name: Priority Pass, Encalm Lounge (domestic), Hyderabad
+  url: https://www.prioritypass.com/en-GB/lounges/india/rajiv-gandhi-international/hyd8-encalm-lounge
+  publisher: Priority Pass
+  source_type: network_program
+  retrieved_at: 2026-11-14
+- key: priority-pass-hyd4
+  name: Priority Pass, Encalm Lounge (international), Hyderabad
+  url: https://www.prioritypass.com/en-GB/lounges/india/rajiv-gandhi-international/hyd4-encalm-lounge
+  publisher: Priority Pass
+  source_type: network_program
+  retrieved_at: 2026-11-14
+- key: encalm-prive-hyd
+  name: Encalm Privé Hyderabad page
+  url: https://encalm.com/services/encalmprivehyd
+  publisher: Encalm
+  source_type: lounge_operator
+  retrieved_at: 2026-11-14
+- key: icici-emeralde-page
+  name: ICICI Bank Emeralde Credit Card page
+  url: https://www.icici.bank.in/personal-banking/cards/credit-card/emeralde-credit-card
+  publisher: ICICI Bank
+  source_type: bank
+  retrieved_at: 2026-11-14
+- key: icici-sapphiro-page
+  name: ICICI Bank Sapphiro Credit Card page
+  url: https://www.icici.bank.in/personal-banking/cards/credit-card/sapphiro-card
+  publisher: ICICI Bank
+  source_type: bank
+  retrieved_at: 2026-11-14
+- key: icici-rubyx-page
+  name: ICICI Bank Rubyx Credit Card page
+  url: https://www.icici.bank.in/personal-banking/cards/credit-card/rubyx-credit-card
+  publisher: ICICI Bank
+  source_type: bank
+  retrieved_at: 2026-11-14
+- key: icici-mitc-pdf
+  name: ICICI Bank Credit Card Most Important Terms and Conditions (MITC), last updated
+    Nov 6th, 2026
+  url: https://www.icici.bank.in/content/dam/icicibank/india/managed-assets/revamp-page-images/docs/pdf/mitc_cc.pdf
+  publisher: ICICI Bank
+  source_type: bank
+  retrieved_at: 2026-11-14
+- key: icici-lounge-criteria-page
+  name: ICICI Bank "Changes to Credit Card Features and Charges" page (domestic lounge
+    spend criteria)
+  url: https://www.icici.bank.in/personal-banking/cards/credit-card/upcoming-changes-features-and-charges
+  publisher: ICICI Bank
+  source_type: bank
+  retrieved_at: 2026-11-14
+- key: icici-domestic-lounge-list-pdf
+  name: ICICI Bank Credit Cards Domestic Airport Lounge List (PDF, last updated November
+    2026)
+  url: https://www.icici.bank.in/content/dam/icicibank/india/managed-assets/revamp-page-images/docs/pdf/domestic_consolidated_lounge_list-1.pdf
+  publisher: ICICI Bank
+  source_type: bank
+  retrieved_at: 2026-11-14
+- key: icici-priority-pass-tnc
+  name: ICICI Bank Priority Pass (International Lounge Access Programme) terms and
+    conditions
+  url: https://www.icici.bank.in/personal-banking/cards/credit-card/experience/priority-pass-tnc
+  publisher: ICICI Bank
+  source_type: bank
+  retrieved_at: 2026-11-14
+- key: kotak-white-reserve-page
+  name: Kotak White Reserve Credit Card page
+  url: https://www.kotak.bank.in/en/personal-banking/cards/credit-cards/white-reserve-credit-card.html
+  publisher: Kotak Mahindra Bank
+  source_type: bank
+  retrieved_at: 2026-11-14
+- key: kotak-white-reserve-lounge-program
+  name: Kotak White Reserve Credit Card lounge programme page
+  url: https://www.kotak.bank.in/en/personal-banking/cards/credit-cards/white-reserve-credit-card/lounge-program.html
+  publisher: Kotak Mahindra Bank
+  source_type: bank
+  retrieved_at: '2026-12-18'
+- key: kotak-solitaire-page
+  name: Kotak Solitaire Credit Card page
+  url: https://www.kotak.bank.in/en/personal-banking/cards/credit-cards/kotak-solitaire-credit-card.html
+  publisher: Kotak Mahindra Bank
+  source_type: bank
+  retrieved_at: 2026-11-14
+- key: kotak-solitaire-lounge-program
+  name: Kotak Solitaire Credit Card lounge programme page
+  url: https://www.kotak.bank.in/en/personal-banking/cards/credit-cards/kotak-solitaire-credit-card/lounge-program.html
+  publisher: Kotak Mahindra Bank
+  source_type: bank
+  retrieved_at: '2026-12-18'
+- key: kotak-solitaire-tc-pdf
+  name: Kotak Solitaire Credit Card detailed terms and conditions (PDF)
+  url: https://images.kotak.bank.in/bank/mailers/2026/files/detailed-tc-kotak-solitaire-cc_07_04_2026_Final.pdf
+  publisher: Kotak Mahindra Bank
+  source_type: bank
+  retrieved_at: 2026-11-14
+- key: kotak-air-plus-page
+  name: Kotak Air+ Credit Card page
+  url: https://www.kotak.bank.in/en/personal-banking/cards/credit-cards/kotak-air-plus-credit-card.html
+  publisher: Kotak Mahindra Bank
+  source_type: bank
+  retrieved_at: 2026-11-14
+- key: kotak-air-plus-tc-pdf
+  name: Kotak Air+ Credit Card terms and conditions (PDF)
+  url: https://images.kotak.bank.in/bank/mailers/2025/files/DetailedT&CKotakAir+CreditCard.pdf
+  publisher: Kotak Mahindra Bank
+  source_type: bank
+  retrieved_at: 2026-11-14
+- key: kotak-domestic-lounge-list-pdf
+  name: Kotak Credit Cards India Lounge Programme, participating lounges by card set
+    (PDF, undated)
+  url: https://images.kotak.bank.in/bank/mailers/2022/files/Kotak%20Domestic%20Lounge%20List.pdf
+  publisher: Kotak Mahindra Bank
+  source_type: bank
+  retrieved_at: 2026-11-14
+- key: kotak-lounge-tc-pdf
+  name: Kotak Credit Cards Complimentary Airport Lounge Access Program terms and conditions
+    (Lounge MITC, PDF)
+  url: https://images.kotak.bank.in/bank/mailers/2023/files/Lounge%20MITC%2012-5%20Revised.pdf
+  publisher: Kotak Mahindra Bank
+  source_type: bank
+  retrieved_at: 2026-11-14
+- key: bom-airport-lounges
+  name: CSMIA Mumbai airport official Lounges page
+  url: https://csmia-mumbai.adaniairports.com/en/airport-services/lounges
+  publisher: Adani Airport Holdings (CSMIA)
+  source_type: official_airport
+  retrieved_at: 2026-11-14
+- key: jai-airport-lounges
+  name: Jaipur International Airport official Lounges page
+  url: https://jaipur.adaniairports.com/en/airport-services/lounges
+  publisher: Adani Airport Holdings (Jaipur)
+  source_type: official_airport
+  retrieved_at: 2026-11-14
+- key: pp-bom-bom21-adani-lounge
+  name: Priority Pass lounge page - Adani Lounge, BOM Terminal 1B
+  url: https://www.prioritypass.com/en-GB/lounges/india/chhatrapati-shivaji-international/bom21-adani-lounge
+  publisher: Priority Pass
+  source_type: network_program
+  retrieved_at: 2026-11-14
+- key: pp-bom-bom13-travel-club
+  name: Priority Pass lounge page - Travel Club, BOM Terminal 1
+  url: https://www.prioritypass.com/en-GB/lounges/india/chhatrapati-shivaji-international/bom13-travel-club
+  publisher: Priority Pass
+  source_type: network_program
+  retrieved_at: 2026-11-14
+- key: pp-bom-bom10-travel-club-t2
+  name: Priority Pass lounge page - Travel Club, BOM Terminal 2
+  url: https://www.prioritypass.com/en-GB/lounges/india/chhatrapati-shivaji-international/bom10-travel-club
+  publisher: Priority Pass
+  source_type: network_program
+  retrieved_at: 2026-11-14
+- key: pp-bom-bom16-aviserv-east
+  name: Priority Pass lounge page - Aviserv Lounge (East), BOM Terminal 2
+  url: https://www.prioritypass.com/en-GB/lounges/india/mumbai-chattrapathi-shivaji/bom16-aviserv-lounge-east
+  publisher: Priority Pass
+  source_type: network_program
+  retrieved_at: 2026-11-14
+- key: pp-bom-bom27-aviserv-west
+  name: Priority Pass lounge page - Aviserv Lounge - West, BOM Terminal 2
+  url: https://www.prioritypass.com/en-GB/lounges/india/chhatrapati-shivaji-international/bom27-aviserv-lounge-west
+  publisher: Priority Pass
+  source_type: network_program
+  retrieved_at: 2026-11-14
+- key: pp-bom-bom26-adani-silver
+  name: Priority Pass lounge page - Adani Silver Lounge, BOM Terminal 2
+  url: https://www.prioritypass.com/en-GB/lounges/india/chhatrapati-shivaji-international/bom26-adani-silver-lounge
+  publisher: Priority Pass
+  source_type: network_program
+  retrieved_at: 2026-11-14
+- key: pp-bom-bom20-adani-silver-international
+  name: Priority Pass lounge page - Adani Silver International Lounge, BOM Terminal
+    2
+  url: https://www.prioritypass.com/en-GB/lounges/india/chhatrapati-shivaji-international/bom20-adani-lounge-east
+  publisher: Priority Pass
+  source_type: network_program
+  retrieved_at: 2026-11-14
+- key: pp-bom-bom24s-meghavi-domestic
+  name: Priority Pass lounge page - Meghavi Air Spa Lounge (domestic), BOM Terminal
+    2
+  url: https://www.prioritypass.com/en-GB/lounges/india/chhatrapati-shivaji-international/bom24s-meghavi-air-spa-lounge
+  publisher: Priority Pass
+  source_type: network_program
+  retrieved_at: 2026-11-14
+- key: pp-bom-bom25s-meghavi-intl
+  name: Priority Pass lounge page - Meghavi Air Spa Lounge - Intl, BOM Terminal 2
+    (es-LA locale)
+  url: https://www.prioritypass.com/es-LA/lounges/india/chhatrapati-shivaji-international/bom25s-meghavi-air-spa-lounge-intl
+  publisher: Priority Pass
+  source_type: network_program
+  retrieved_at: 2026-11-14
+- key: pp-jai-jai1-adani-lounge
+  name: Priority Pass lounge page - Adani Lounge, JAI Terminal 2
+  url: https://www.prioritypass.com/en-GB/lounges/india/jaipur-international/jai1-adani-lounge
+  publisher: Priority Pass
+  source_type: network_program
+  retrieved_at: 2026-11-14
+- key: encalm-lounge-page
+  name: Encalm Lounge service page (all Encalm Lounge locations, walk-in prices)
+  url: https://encalm.com/services/encalmlounge
+  publisher: Encalm Hospitality
+  source_type: lounge_operator
+  retrieved_at: 2026-11-14
+- key: encalm-prive-page
+  name: Encalm Prive Delhi page
+  url: https://encalm.com/services/encalmprive
+  publisher: Encalm Hospitality
+  source_type: lounge_operator
+  retrieved_at: 2026-11-14
+- key: encalm-transit-delhi-page
+  name: Transit by Encalm (Nap & Shower Rooms) Delhi page
+  url: https://encalm.com/services/transit-lounge-delhi
+  publisher: Encalm Hospitality
+  source_type: lounge_operator
+  retrieved_at: 2026-11-14
+- key: priority-pass-del12
+  name: Priority Pass lounge page DEL12 Encalm Lounge, Terminal 1D
+  url: https://www.prioritypass.com/lounges/india/new-delhi-indira-gandhi-intl/del12-encalm-lounge
+  publisher: Priority Pass
+  source_type: network_program
+  retrieved_at: 2026-11-14
+- key: priority-pass-del14
+  name: Priority Pass lounge page DEL14 Domestic Lounge - New Delhi T3
+  url: https://www.prioritypass.com/en-GB/lounges/india/indira-gandhi-international/del14-domestic-lounge-new-delhi-t3
+  publisher: Priority Pass
+  source_type: network_program
+  retrieved_at: 2026-11-14
+- key: priority-pass-del15
+  name: Priority Pass lounge page DEL15 Encalm Lounge, Terminal 3 International
+  url: https://prioritypass.com/lounges/india/new-delhi-indira-gandhi-intl/del15-international-lounge---t3
+  publisher: Priority Pass
+  source_type: network_program
+  retrieved_at: 2026-11-14
+- key: priority-pass-del18
+  name: Priority Pass lounge page DEL18 Encalm Lounge - Delhi Domestic T2
+  url: https://www.prioritypass.com/lounges/india/new-delhi-indira-gandhi-intl/del18-encalm-lounge
+  publisher: Priority Pass
+  source_type: network_program
+  retrieved_at: 2026-11-14
+- key: priority-pass-del19
+  name: Priority Pass lounge page DEL19 Encalm Lounge - Delhi Domestic T3
+  url: https://www.prioritypass.com/en-GB/lounges/india/indira-gandhi-international/del19-encalm-lounge-delhi-domestic-t3
+  publisher: Priority Pass
+  source_type: network_program
+  retrieved_at: 2026-11-14
+- key: priority-pass-del20
+  name: Priority Pass lounge page DEL20 Encalm Lounge - DEL Arrivals, Terminal 3
+  url: https://www.prioritypass.com/en-GB/lounges/india/indira-gandhi-international/del20-encalm-lounge-del-arrivals
+  publisher: Priority Pass
+  source_type: network_program
+  retrieved_at: 2026-11-14
+- key: priority-pass-maa6
+  name: Priority Pass lounge page, Travel Club, Chennai Terminal 1 (opposite Gate
+    5)
+  url: https://www.prioritypass.com/en-GB/lounges/india/chennai-international/maa6-travel-club
+  publisher: Priority Pass
+  source_type: network_program
+  retrieved_at: 2026-11-14
+- key: priority-pass-maa10
+  name: Priority Pass lounge page, Travel Club, Chennai Terminal 1 (towards Gate 1)
+  url: https://www.prioritypass.com/en-GB/lounges/india/chennai-international/maa10-travel-club
+  publisher: Priority Pass
+  source_type: network_program
+  retrieved_at: 2026-11-14
+- key: priority-pass-maa11
+  name: Priority Pass lounge page, Travel Club, Chennai Terminal 2 (international)
+  url: https://www.prioritypass.com/en-GB/lounges/india/chennai-international/maa11-travel-club
+  publisher: Priority Pass
+  source_type: network_program
+  retrieved_at: 2026-11-14
+- key: priority-pass-maa12
+  name: Priority Pass lounge page, Travel Club, Chennai Terminal 4
+  url: https://www.prioritypass.com/en-GB/lounges/india/chennai-international/maa12-travel-club
+  publisher: Priority Pass
+  source_type: network_program
+  retrieved_at: 2026-11-14
+- key: priority-pass-cok2
+  name: Priority Pass lounge page, Earth Lounge, Cochin Terminal 3
+  url: https://www.prioritypass.com/en-GB/lounges/india/cochin-international/cok2-earth-lounge
+  publisher: Priority Pass
+  source_type: network_program
+  retrieved_at: 2026-11-14
+- key: priority-pass-cok5
+  name: Priority Pass lounge page, Travel Club Lounge, Cochin Terminal 1
+  url: https://www.prioritypass.com/en-GB/lounges/india/cochin-international/cok5-travel-club-lounge-cok-domestic
+  publisher: Priority Pass
+  source_type: network_program
+  retrieved_at: 2026-11-14
+- key: 0484-aero-lounge-site
+  name: 0484 Aero Lounge website (linked from the CIAL home page)
+  url: https://0484aerolounge.com/
+  publisher: Balaji Caterers
+  source_type: lounge_operator
+  retrieved_at: 2026-11-14
+- key: hdfc-bank-regalia-classic-source
+  name: 'HDFC Regalia (classic): lounge benefit page cited by a tracker (hdfc.bank.in)'
+  url: https://www.hdfc.bank.in/credit-cards/regalia-credit-card
+  source_type: bank
+  retrieved_at: '2026-11-14'
+- key: hdfc-bank-diners-club-privilege-source
+  name: 'HDFC Diners Club Privilege: lounge benefit page cited by a tracker (hdfc.bank.in)'
+  url: https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/diners-privilege-credit-card/pdf/diners-privilege-update-faq-and-tnc.pdf
+  source_type: bank
+  retrieved_at: '2026-11-14'
+- key: hdfc-bank-millennia-source
+  name: 'HDFC Millennia: lounge benefit page cited by a tracker (hdfc.bank.in)'
+  url: https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/millennia-credit-card/pdf/lounge-voucher-on-millennia-credit-card.pdf
+  source_type: bank
+  retrieved_at: '2026-11-14'
+- key: hdfc-bank-tata-neu-infinity-source
+  name: 'HDFC Tata Neu Infinity: lounge benefit page cited by a tracker (hdfc.bank.in)'
+  url: https://www.hdfc.bank.in/credit-cards/tata-neu-infinity-hdfc-bank-credit-card
+  source_type: bank
+  retrieved_at: '2026-11-14'
+- key: hdfc-bank-tata-neu-plus-source
+  name: 'HDFC Tata Neu Plus: lounge benefit page cited by a tracker (hdfc.bank.in)'
+  url: https://www.hdfc.bank.in/credit-cards/tata-neu-plus-hdfc-bank-credit-card
+  source_type: bank
+  retrieved_at: '2026-11-14'
+- key: hdfc-bank-marriott-bonvoy-source
+  name: 'HDFC Marriott Bonvoy: lounge benefit page cited by a tracker (hdfc.bank.in)'
+  url: https://www.hdfc.bank.in/credit-cards/marriott-bonvoy-credit-card
+  source_type: bank
+  retrieved_at: '2026-11-14'
+- key: axis-bank-reserve-source
+  name: 'Axis Reserve: lounge benefit page cited by a tracker (axis.bank.in)'
+  url: https://www.axis.bank.in/cards/credit-card/reserve-credit-card/limitless-comfort
+  source_type: bank
+  retrieved_at: '2026-11-14'
+- key: axis-bank-select-source
+  name: 'Axis Select: lounge benefit page cited by a tracker (axis.bank.in)'
+  url: https://www.axis.bank.in/retail/cards/credit-card/axis-bank-select-credit-card
+  source_type: bank
+  retrieved_at: '2026-11-14'
+- key: icici-bank-emeralde-private-metal-source
+  name: ICICI Bank Emeralde Private Metal Credit Card product page
+  url: https://www.icici.bank.in/personal-banking/cards/credit-card/emeralde-private-metal-credit-card
+  source_type: bank
+  retrieved_at: '2026-12-18'
+- key: icici-bank-times-black-source
+  name: ICICI Bank Times Black Credit Card product page
+  url: https://www.icici.bank.in/personal-banking/cards/credit-card/times-black-icici-credit-card
+  source_type: bank
+  retrieved_at: '2026-12-18'
+- key: icici-bank-coral-source
+  name: ICICI Bank Coral Credit Card product page
+  url: https://www.icici.bank.in/personal-banking/cards/credit-card/coral-credit-card
+  source_type: bank
+  retrieved_at: '2026-12-18'
+- key: icici-bank-rubyx-source
+  name: ICICI Bank Rubyx Credit Card domestic lounge access page
+  url: https://www.icici.bank.in/personal-banking/cards/credit-card/rubyx-credit-card
+  source_type: bank
+  retrieved_at: '2026-12-18'
+- key: icici-bank-sapphiro-source
+  name: ICICI Bank Sapphiro Credit Card lounge access page
+  url: https://www.icici.bank.in/personal-banking/cards/credit-card/sapphiro-card
+  source_type: bank
+  retrieved_at: '2026-12-18'
+- key: icici-bank-emeralde-source
+  name: ICICI Bank Emeralde Credit Card lounge access page
+  url: https://www.icici.bank.in/personal-banking/cards/credit-card/emeralde-credit-card
+  source_type: bank
+  retrieved_at: '2026-12-18'
+- key: icici-bank-adani-one-signature-source
+  name: ICICI Bank Adani One Signature Credit Card product page
+  url: https://www.icici.bank.in/personal-banking/cards/credit-card/adani-icici-credit-card/signature-credit-card
+  source_type: bank
+  retrieved_at: '2026-12-18'
+- key: icici-bank-makemytrip-icici-source
+  name: ICICI Bank MakeMyTrip Credit Card product page
+  url: https://www.icici.bank.in/personal-banking/cards/credit-card/makemytrip/makemytrip-icici-bank-credit-card
+  source_type: bank
+  retrieved_at: '2026-12-18'
+- key: sbi-card-aurum-source
+  name: SBI Card AURUM product page and lounge benefits
+  url: https://www.sbicard.com/en/personal/credit-cards/lifestyle/aurum-card.page
+  source_type: bank
+  retrieved_at: '2026-12-18'
+- key: sbi-card-miles-prime-source
+  name: SBI Card MILES PRIME terms and lounge benefits
+  url: https://www.sbicard.com/sbi-card-en/assets/docs/pdf/tnc/sbi-card-miles-prime-tnc.pdf
+  source_type: bank
+  retrieved_at: '2026-12-18'
+- key: sbi-card-bpcl-octane-source
+  name: SBI Card BPCL Octane product page and lounge benefits
+  url: https://www.sbicard.com/en/personal/credit-cards/bpcl-sbi-card-octane.html
+  source_type: bank
+  retrieved_at: '2026-12-18'
+- key: sbi-card-club-vistara-source
+  name: SBI Card Club Vistara product page and lounge benefits
+  url: https://www.sbicard.com/en/personal/credit-cards/club-vistara-sbi-card.html
+  source_type: bank
+  retrieved_at: '2026-12-18'
+- key: american-express-platinum-travel-source
+  name: American Express Platinum Travel benefits and lounge terms
+  url: https://www.americanexpress.com/in/benefits/platinum-travel-credit-card/index.html
+  source_type: bank
+  retrieved_at: '2026-12-18'
+- key: american-express-platinum-reserve-source
+  name: 'American Express Platinum Reserve: lounge benefit page cited by a tracker
+    (americanexpress.com)'
+  url: https://www.americanexpress.com/in/credit-cards/platinum-reserve-credit-card/
+  source_type: bank
+  retrieved_at: '2026-11-14'
+- key: american-express-platinum-charge-source
+  name: 'American Express Platinum (charge): lounge benefit page cited by a tracker
+    (americanexpress.com)'
+  url: https://www.americanexpress.com/in/benefits/the-platinum-card/
+  source_type: bank
+  retrieved_at: '2026-11-14'
+- key: hsbc-premier-source
+  name: HSBC India Premier Credit Card product page
+  url: https://www.hsbc.bank.in/credit-cards/products/premier/
+  source_type: bank
+  retrieved_at: '2026-12-18'
+- key: hsbc-travelone-source
+  name: HSBC India TravelOne Credit Card product page
+  url: https://www.hsbc.bank.in/credit-cards/products/travelone/
+  source_type: bank
+  retrieved_at: '2026-12-18'
+- key: hsbc-live-plus-source
+  name: HSBC India Live+ Credit Card product page
+  url: https://www.hsbc.bank.in/credit-cards/products/live-plus/
+  source_type: bank
+  retrieved_at: '2026-12-18'
+- key: kotak-mahindra-bank-white-source
+  name: Kotak White Credit Card lounge program and current spend threshold
+  url: https://www.kotak.bank.in/en/personal-banking/cards/credit-cards/white-credit-card/features.html
+  source_type: bank
+  retrieved_at: '2026-12-18'
+- key: kotak-mahindra-bank-privy-league-signature-source
+  name: Kotak Privy League Signature lounge benefits
+  url: https://www.kotak.bank.in/en/personal-banking/cards/credit-cards/privy-league-signature-credit-card/faqs.html
+  source_type: bank
+  retrieved_at: '2026-12-18'
+- key: kotak-mahindra-bank-royale-signature-source
+  name: Kotak Royale Signature lounge benefits and spend qualification
+  url: https://www.kotak.bank.in/en/personal-banking/cards/credit-cards/royale-signature-credit-card.html
+  source_type: bank
+  retrieved_at: '2026-12-18'
+- key: kotak-mahindra-bank-zen-signature-source
+  name: Kotak Zen Signature lounge benefits and spend qualification
+  url: https://www.kotak.bank.in/en/personal-banking/cards/credit-cards/zen-signature-credit-card/features.html
+  source_type: bank
+  retrieved_at: '2026-12-18'
+- key: au-small-finance-bank-zenith-plus-source
+  name: AU Small Finance Bank Zenith+ Credit Card product page and lounge terms
+  url: https://www.au.bank.in/content/dam/aubank/in/en/pdf/zenith-plus-credit-card/au-small-finance-bank-cc-airport-lounge-terms-conditions.pdf
+  source_type: bank
+  retrieved_at: '2026-12-18'
+- key: au-small-finance-bank-zenith-source
+  name: AU Small Finance Bank domestic lounge terms and Zenith product page
+  url: https://www.au.bank.in/pdf/zenith-credit-card/revision-of-usage-terms-and-conditions_jan_25-4.pdf
+  source_type: bank
+  retrieved_at: '2026-12-18'
+- key: au-small-finance-bank-ixigo-au-source
+  name: AU Small Finance Bank ixigo AU Credit Card product page and lounge terms
+  url: https://www.au.bank.in/personal-banking/credit-cards/ixigo-au-credit-card
+  source_type: bank
+  retrieved_at: '2026-12-18'
+- key: au-small-finance-bank-domestic-lounge-terms
+  name: AU Small Finance Bank Domestic Airport Lounge Access Program terms, effective
+    April 2026
+  url: https://www.au.bank.in/pdf/zenith-plus-credit-card/au-small-finance-bank-cc-airport-lounge-terms-conditions.pdf
+  source_type: bank
+  retrieved_at: '2026-12-18'
+- key: au-small-finance-bank-priority-pass-terms
+  name: AU Small Finance Bank Credit Card Priority Pass Usage Terms and Conditions
+  url: https://www.au.bank.in/pdf/zenith-plus-credit-card/Priority%20Pass%20Lounges.pdf
+  source_type: bank
+  retrieved_at: '2026-12-18'
+- key: au-small-finance-bank-lit-terms
+  name: AU Small Finance Bank LIT Credit Card product guide and lounge terms
+  url: https://www.au.bank.in/as/campaign/lit-product-guide.pdf
+  source_type: bank
+  retrieved_at: '2026-12-18'
+- key: indusind-bank-tiger-source
+  name: IndusInd Bank Tiger Credit Card product page and Priority Pass terms
+  url: https://www.indusind.bank.in/in/en/personal/cards/credit-card/tiger-credit-card.html
+  source_type: bank
+  retrieved_at: '2026-12-18'
+- key: indusind-bank-legend-source
+  name: IndusInd Bank Legend Credit Card product page
+  url: https://www.indusind.bank.in/in/en/personal/cards/credit-card/legend-credit-card.html
+  source_type: bank
+  retrieved_at: '2026-12-18'
+- key: indusind-bank-pinnacle-source
+  name: IndusInd Bank Pinnacle Credit Card product page and lounge terms
+  url: https://www.indusind.bank.in/in/en/personal/cards/credit-card/pinnacle-world-credit-card.html
+  source_type: bank
+  retrieved_at: '2026-12-18'
+  archived_url: https://www.indusind.bank.in/content/dam/indusind-corporate/Other/Lounge-Terms-and-Conditions.pdf
+- key: indusind-bank-pinnacle-lounge-terms
+  name: IndusInd Bank domestic lounge eligibility terms effective April 2026
+  url: https://www.indusind.bank.in/content/dam/indusind-corporate/Other/Lounge-Terms-and-Conditions.pdf
+  source_type: bank
+  retrieved_at: '2026-12-18'
+- key: yes-bank-marquee-source
+  name: 'Yes Bank Marquee: lounge benefit page cited by a tracker (yes.bank.in)'
+  url: https://www.yes.bank.in/sites/web/content/published/api/v1.1/assets/CONT23CDBE6F27E4444AA0A336DDB2885343/native/ybl_yes_bank_domestic_lounge_access.pdf?download=false
+  source_type: bank
+  retrieved_at: '2026-11-14'
+- key: rbl-bank-world-safari-source
+  name: RBL Bank World Safari Credit Card lounge terms
+  url: https://webassets.rblbank.com/document/pdfs/terms-world-safari-card.pdf
+  source_type: bank
+  retrieved_at: '2026-12-18'
+- key: rbl-bank-icon-source
+  name: RBL Bank Icon Credit Card lounge terms
+  url: https://webassets.rblbank.com/document/credit-cards/tnc-icon-credit-card.pdf
+  source_type: bank
+  retrieved_at: '2026-12-18'
+- key: rbl-bank-insignia-preferred-banking-world-source
+  name: 'RBL Bank Insignia Preferred Banking World: lounge benefit page cited by a
+    tracker (cardinsider.com)'
+  url: https://cardinsider.com/rbl-bank/rbl-credit-cards-for-airport-lounge-access/
+  source_type: secondary
+  retrieved_at: '2026-11-14'
+- key: standard-chartered-ultimate-source
+  name: 'Standard Chartered Ultimate: lounge benefit page cited by a tracker (sc.bank.in)'
+  url: https://www.sc.bank.in/credit-cards/ultimate-card/
+  source_type: bank
+  retrieved_at: '2026-11-14'
+- key: standard-chartered-easemytrip-source
+  name: 'Standard Chartered EaseMyTrip: lounge benefit page cited by a tracker (bankbazaar.com)'
+  url: https://www.bankbazaar.com/credit-card/standard-chartered-credit-card-lounge-access.html
+  source_type: secondary
+  retrieved_at: '2026-11-14'
+- key: bobcard-eterna-eterna-fd-tiara-varunah-premium-source
+  name: 'BOBCARD (Bank of Baroda) Eterna / Eterna FD / Tiara / Varunah Premium: lounge
+    benefit page cited by a tracker (media.bobcard.co.in)'
+  url: https://media.bobcard.co.in/media/0aqczg5p/final-revision-in-charges-benefits-effective-july-202615.pdf
+  source_type: bank
+  retrieved_at: '2026-11-14'
+- key: bobcard-premier-source
+  name: 'BOBCARD (Bank of Baroda) Premier: lounge benefit page cited by a tracker
+    (bobcard.co.in)'
+  url: https://www.bobcard.co.in/credit-card-types/premier
+  source_type: bank
+  retrieved_at: '2026-11-14'
+- key: idfc-first-bank-mayura-source
+  name: IDFC FIRST Bank Mayura Credit Card airport lounge privileges
+  url: https://www.idfcfirstbank.com/content/dam/idfcfirstbank/pdf/Mayura/docs/Airport-Lounge.pdf
+  source_type: bank
+  retrieved_at: '2026-12-18'
+- key: idfc-first-bank-select-source
+  name: IDFC FIRST Bank Select Credit Card privileges
+  url: https://www.idfcfirstbank.com/content/dam/IDFCFirstBank/credit-cards/FIRSTSelectCreditCard/FIRST-Select-Privileges.pdf
+  source_type: bank
+  retrieved_at: '2026-12-18'
+- key: idfc-first-bank-ashva-source
+  name: IDFC FIRST Bank Ashva Credit Card lounge privileges
+  url: https://www.idfcfirst.bank.in/content/dam/idfcfirstbank/pdf/Ashva/docs/Airport-Lounge.pdf
+  source_type: bank
+  retrieved_at: '2026-12-18'
+- key: idfc-first-bank-wealth-source
+  name: IDFC FIRST Bank Wealth Credit Card product guide and lounge terms
+  url: https://www.idfcfirst.bank.in/content/dam/idfcfirstbank/pdf/credit-card/FIRST-Wealth-Privileges.pdf
+  source_type: bank
+  retrieved_at: '2026-12-18'
+- key: federal-bank-scapia-source
+  name: Federal Bank Scapia Credit Card lounge terms and conditions
+  url: https://www.federal.bank.in/documents/d/guest/cardholder-agreement-v14-23_10_2026
+  source_type: bank
+  retrieved_at: '2026-12-18'
+- key: federal-bank-celesta-source
+  name: Federal Bank Celesta Credit Card terms and conditions
+  url: https://www.federal.bank.in/documents/d/guest/mitc_30112026
+  source_type: bank
+  retrieved_at: '2026-12-18'
+- key: idfc-first-bank-debit-cards-source
+  name: IDFC FIRST Bank debit card lounge benefits overview
+  url: https://www.idfcfirstbank.com/personal-banking/accounts/debit-card
+  source_type: bank
+  retrieved_at: '2026-12-18'
+- key: niyo-niyo-global-debit-credit-source
+  name: Niyo international Lounge Pass access and card-specific eligibility
+  url: https://goniyo.com/airport-lounge-access
+  source_type: bank
+  retrieved_at: '2026-12-18'
+- key: jupiter-jupiter-edge-csb-rupay-source
+  name: Jupiter and CSB Bank Edge CSB credit card terms
+  url: https://jupiter.money/edge-csb-terms-conditions/
+  source_type: bank
+  retrieved_at: '2026-12-18'

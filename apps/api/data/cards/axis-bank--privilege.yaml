@@ -1,29 +1,29 @@
-# Unverified: imported from a third-party lounge tracker on 2026-11-14.
-# Check every line against the cited source, then mark it verified.
 slug: axis-bank-privilege
 bank: axis-bank
 name: Privilege
 product_url: https://www.axis.bank.in/docs/default-source/default-document-library/axis-bank-airport-lounge-access-program.pdf
 provenance:
-  status: unverified
+  status: verified
   source: axis-lounge-program-pdf
-  notes: Imported from a third-party lounge tracker (checked 4 Oct 2026). AeroGuide hasn't checked it
-    against the source yet.
+  verified_at: 2026-12-17
+  verified_by: claude-code
+  notes: Verified against Axis Bank airport lounge access program PDF dated 2026-12-17.
 policies:
 - scope: domestic
-  valid_from: 2026-10-04
-  summary: 2 / quarter. Spend ₹50,000 in the previous 3 calendar months (since 1 May 2024).
+  valid_from: 2026-11-14
+  summary: 2 complimentary lounge visits per quarter after spending ₹50,000 in the previous 3 calendar months (since 1 May 2024).
   rules:
   - type: visit_quota
     count: 2
     period: quarter
-    ambiguous: true
-    note: Count as reported by a third-party tracker.
-  unmodelled_terms: 'Reported by a third-party lounge tracker and not yet checked by AeroGuide against
-    the bank''s own page. Confirm with the bank before relying on it. Condition reported: Spend ₹50,000
-    in the previous 3 calendar months (since 1 May 2024).'
+    note: 2 visits per quarter.
+  - type: spend_gate
+    amount: 50000
+    window: previous_3_calendar_months
+    note: Spend ₹50,000 in previous 3 calendar months since 1 May 2024.
   provenance:
-    status: unverified
+    status: verified
     source: axis-lounge-program-pdf
-    notes: Imported from a third-party lounge tracker (checked 4 Oct 2026). AeroGuide hasn't checked it
-      against the source yet.
+    verified_at: 2026-12-17
+    verified_by: claude-code
+    notes: Verified against Axis Bank airport lounge access program PDF. Spend gate effective 1 May 2024.

@@ -66,6 +66,10 @@ export const API_BASE_URL = (
   process.env.NEXT_PUBLIC_API_BASE_URL ?? "http://localhost:8000"
 ).replace(/\/$/, "");
 
+// A stalled connection (for example, a sleeping or unhealthy free-tier API) must not leave
+// TanStack Query pending forever. Its retry policy can only run after fetch rejects.
+const REQUEST_TIMEOUT_MS = 15_000;
+
 export class ApiError extends Error {
   constructor(
     readonly status: number,
@@ -78,8 +82,10 @@ export class ApiError extends Error {
 }
 
 async function getJson<T>(path: string, signal?: AbortSignal): Promise<T> {
+  const timeout = AbortSignal.timeout(REQUEST_TIMEOUT_MS);
+  const requestSignal = signal ? AbortSignal.any([signal, timeout]) : timeout;
   const res = await fetch(`${API_BASE_URL}${path}`, {
-    signal,
+    signal: requestSignal,
     headers: { Accept: "application/json" },
   });
   if (!res.ok) throw new ApiError(res.status, `${res.status} ${res.statusText}`);

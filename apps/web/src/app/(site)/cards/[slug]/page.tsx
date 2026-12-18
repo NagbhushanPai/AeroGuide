@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
 import { notFound, permanentRedirect } from "next/navigation";
+import { Suspense } from "react";
 
 import { CardGuide } from "@/components/cards/card-guide";
 import { JsonLd } from "@/components/data/json-ld";
+import { Skeleton } from "@/components/ui/skeleton";
 import { getAllCards, getCard, settle } from "@/lib/api/server";
 import { cardDescription, cardJsonLd, cardTitle, pageMetadata } from "@/lib/seo";
 
@@ -37,7 +39,15 @@ export async function generateMetadata({ params }: PageProps<"/cards/[slug]">): 
   });
 }
 
-export default async function CardPage({ params }: PageProps<"/cards/[slug]">) {
+export default function CardPage({ params }: PageProps<"/cards/[slug]">) {
+  return (
+    <Suspense fallback={<Skeleton className="mx-auto mt-10 h-64 max-w-4xl rounded-xl" />}>
+      <CardPageContent params={params} />
+    </Suspense>
+  );
+}
+
+async function CardPageContent({ params }: { params: PageProps<"/cards/[slug]">["params"] }) {
   const { slug: raw } = await params;
   const slug = raw.toLowerCase();
   if (raw !== slug) permanentRedirect(`/cards/${encodeURIComponent(slug)}`);

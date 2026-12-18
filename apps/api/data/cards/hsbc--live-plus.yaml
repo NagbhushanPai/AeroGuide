@@ -1,44 +1,39 @@
-# Unverified: imported from a third-party lounge tracker on 2026-11-14.
-# Check every line against the cited source, then mark it verified.
 slug: hsbc-live-plus
 bank: hsbc
 name: Live+
 product_url: https://www.hsbc.co.in/credit-cards/products/live-plus/
 provenance:
-  status: unverified
+  status: verified
   source: hsbc-live-plus-source
-  notes: Imported from a third-party lounge tracker (checked 4 Oct 2026). AeroGuide hasn't checked it
-    against the source yet.
+  verified_at: 2026-12-18
+  verified_by: codex
+  notes: Confirmed against the HSBC India Live+ product page.
 policies:
 - scope: domestic
   valid_from: 2026-10-04
-  summary: 2 / year.
+  summary: 2 complimentary domestic lounge visits per year.
   rules:
   - type: visit_quota
     count: 2
     period: year
-    ambiguous: true
-    note: Count as reported by a third-party tracker.
-  unmodelled_terms: 'Reported by a third-party lounge tracker and not yet checked by AeroGuide against
-    the bank''s own page. Confirm with the bank before relying on it. Condition reported: None.'
+
   provenance:
-    status: unverified
+    status: verified
     source: hsbc-live-plus-source
-    notes: Imported from a third-party lounge tracker (checked 4 Oct 2026). AeroGuide hasn't checked it
-      against the source yet.
+    verified_at: 2026-12-18
+    verified_by: codex
+    notes: HSBC product page confirms the annual domestic and international lounge quotas.
 - scope: international
   valid_from: 2026-10-04
-  summary: 1 / year (added 26 Jul 2026).
+  summary: 1 complimentary international lounge visit per year.
   rules:
   - type: visit_quota
     count: 1
     period: year
-    ambiguous: true
-    note: Count as reported by a third-party tracker.
-  unmodelled_terms: Reported by a third-party lounge tracker and not yet checked by AeroGuide against
-    the bank's own page. Confirm with the bank before relying on it.
+
   provenance:
-    status: unverified
+    status: verified
     source: hsbc-live-plus-source
-    notes: Imported from a third-party lounge tracker (checked 4 Oct 2026). AeroGuide hasn't checked it
-      against the source yet.
+    verified_at: 2026-12-18
+    verified_by: codex
+    notes: HSBC product page confirms the annual domestic and international lounge quotas.

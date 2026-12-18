@@ -1165,6 +1165,8 @@ export interface components {
        * @enum {string}
        */
       direction: "departures" | "arrivals" | "transit";
+      lat?: number | null;
+      lon?: number | null;
       /**
        * Status
        * @description Verification status of the lounge record

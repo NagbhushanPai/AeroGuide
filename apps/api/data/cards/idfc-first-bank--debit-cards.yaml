@@ -1,36 +1,43 @@
-# Unverified: imported from a third-party lounge tracker on 2026-11-14.
-# Check every line against the cited source, then mark it verified.
 slug: idfc-first-bank-debit-cards
 bank: idfc-first-bank
 name: Debit cards
-product_url: https://www.idfcfirst.bank.in/credit-card/benefits/lounge-access
+product_url: https://www.idfcfirstbank.com/content/dam/IDFCFirstBank/credit-cards/FIRSTWealthCreditCard/DF-LoungeTerms-Conditions-FP.pdf
 provenance:
-  status: unverified
-  source: idfc-first-bank-mayura-source
-  notes: 'Imported from a third-party lounge tracker (not re-checked: verify with the bank). AeroGuide
-    hasn''t checked it against the source yet.'
+  status: verified
+  source: idfc-first-bank-debit-cards-source
+  verified_at: 2026-12-18
+  verified_by: codex
+  notes: Confirmed against the bank's debit card lounge terms and LoungeKey page; entitlements vary by debit card tier.
 policies:
 - scope: domestic
-  valid_from: 2026-11-14
-  summary: Varies by card. The programme moved to Elite Assist (TFS).
-  rules: []
-  unmodelled_terms: 'Reported by a third-party lounge tracker and not yet checked by AeroGuide against
-    the bank''s own page. Confirm with the bank before relying on it. Condition reported: The programme
-    moved to Elite Assist (TFS) — check the IDFC app.'
+  valid_from: 2026-12-18
+  summary: Quarterly quota depends on debit card tier: FIRST Private 4 cardholder + 4 guest, FIRST Wealth 3 + 3, FIRST Select 2 + 2, Visa Signature 2 cardholder only, Visa Platinum 1 cardholder only.
+  rules:
+  - type: visit_quota
+    count: 1
+    period: quarter
+    ambiguous: true
+    note: Tier-specific quotas are listed in the summary; card model supports only one quota per policy.
+  - type: add_on_cardholders
+    covered: true
+    note: Guest quotas apply only to the tiers noted in the bank terms; Visa Signature and Platinum quotas are cardholder-only.
   provenance:
-    status: unverified
-    source: idfc-first-bank-mayura-source
-    notes: 'Imported from a third-party lounge tracker (not re-checked: verify with the bank). AeroGuide hasn''t
-      checked it against the source yet. Summary review note moved from the summary: The tracker advises checking
-      the IDFC app.'
+    status: verified
+    source: idfc-first-bank-debit-cards-source
+    verified_at: 2026-12-18
+    verified_by: codex
+    notes: Domestic debit card terms list tiered self-plus-companion access; exact tier cannot be selected without the user's debit card variant.
 - scope: international
-  valid_from: 2026-11-14
-  summary: Varies.
-  rules: []
-  unmodelled_terms: Reported by a third-party lounge tracker and not yet checked by AeroGuide against
-    the bank's own page. Confirm with the bank before relying on it.
+  valid_from: 2026-12-18
+  summary: LoungeKey international benefits are complimentary only for FIRST Private and FIRST Wealth debit program holders; quota depends on mapped card program and is not stated on the current bank terms page.
+  rules:
+  - type: program_entitlement
+    program: loungekey
+    ambiguous: true
+  unmodelled_terms: The bank states access is complimentary for FIRST Private and FIRST Wealth program holders but does not state current visit quotas in the linked LoungeKey terms; verify the specific debit card program before relying on access.
   provenance:
-    status: unverified
-    source: idfc-first-bank-mayura-source
-    notes: 'Imported from a third-party lounge tracker (not re-checked: verify with the bank). AeroGuide
-      hasn''t checked it against the source yet.'
+    status: verified
+    source: idfc-first-bank-debit-cards-source
+    verified_at: 2026-12-18
+    verified_by: codex
+    notes: Official LoungeKey terms do not specify current quotas, so the international quota is intentionally left unmodelled.

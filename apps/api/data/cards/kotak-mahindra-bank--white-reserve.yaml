@@ -4,79 +4,80 @@ name: White Reserve
 product_url: https://www.kotak.bank.in/en/personal-banking/cards/credit-cards/white-reserve-credit-card.html
 provenance:
   status: verified
-  source: kotak-white-reserve-page
-  verified_at: 2026-11-14
-  verified_by: claude-code
+  source: kotak-white-reserve-lounge-program
+  verified_at: '2026-12-18'
+  verified_by: codex
 policies:
 - scope: domestic
-  valid_from: 2026-11-14
-  summary: Unlimited complimentary domestic lounge access for primary and add-on cardholders, with no
-    minimum spend requirement; the card is presented at the lounge and a Rs. 2 visit validation charge
-    applies.
+  valid_from: '2026-12-18'
+  summary: Unlimited complimentary domestic lounge access for primary and add-on cardholders,
+    with no minimum spend requirement; the card is presented at the lounge and a Rs.
+    2 visit validation charge applies.
   rules:
   - type: program_entitlement
     program: kotak-mahindra-bank-lounge-access
-    note: Lounge T&C PDF lists White Reserve Credit Card among cards that "can access Domestic airport
-      lounges without any minimum spend requirement".
+    note: Lounge T&C PDF lists White Reserve Credit Card among cards that "can access
+      Domestic airport lounges without any minimum spend requirement".
   - type: entry_method
     method: card_swipe
-    note: 'Lounge programme page: "Present your Credit Card at the lounge"; Lounge T&C: "card validation
-      at the point of entry through a swipe transaction involving a nominal visit validation charge".'
+    note: 'Lounge programme page: "Present your Credit Card at the lounge"; Lounge
+      T&C: "card validation at the point of entry through a swipe transaction involving
+      a nominal visit validation charge".'
   - type: fee
     amount: 2
     currency: INR
     applies_to: cardholder
     refundable: false
-    note: 'Lounge programme page: "Visit Validation charges of INR 2/- would be charged at the lounge."
-      Lounge T&C PDF: "Rs. 2 (Non-Reversible)".'
+    note: 'Lounge programme page: "Visit Validation charges of INR 2/- would be charged
+      at the lounge." Lounge T&C PDF: "Rs. 2 (Non-Reversible)".'
   - type: add_on_cardholders
     covered: true
-    note: 'Lounge programme page: "Unlimited Domestic lounge access for primary and add-on card holders".'
+    note: 'Lounge programme page: "Unlimited Domestic lounge access for primary and
+      add-on card holders".'
   - type: guest_allowance
     count: 0
-    note: 'Lounge T&C PDF charges table: guest charges "Varies from lounge to lounge"; children below 5
-      free in domestic lounges.'
+    note: 'Lounge T&C PDF charges table: guest charges "Varies from lounge to lounge";
+      children below 5 free in domestic lounges.'
   provenance:
     status: verified
     source: kotak-white-reserve-lounge-program
-    verified_at: 2026-11-14
-    verified_by: claude-code
-    notes: No start date for the benefit is given on any page, so valid_from is the retrieval date. Remodelled
-      2026-11-14 with fee/add-on rule types.
+    verified_at: '2026-12-18'
+    verified_by: codex
 - scope: international
-  valid_from: 2026-11-14
-  summary: Unlimited complimentary international lounge access for primary and add-on cardholders via
-    Priority Pass, with no minimum spend requirement; guests are charged USD 35 per person per visit.
+  valid_from: '2026-12-18'
+  summary: Unlimited complimentary international lounge access for primary and add-on
+    cardholders via Priority Pass, with no minimum spend requirement; guests are charged
+    USD 35 per person per visit.
   rules:
   - type: program_entitlement
     program: priority-pass
-    note: 'Lounge programme page: "International Lounge Access- Powered by Priority Pass".'
+    note: 'Lounge programme page: "International Lounge Access- Powered by Priority
+      Pass".'
   - type: entry_method
     method: card_swipe
-    note: '"Present your Credit Card / Digital QR code available on the Priority Pass app"; no separate
-      Priority Pass card needed, but the Lounge T&C says cardholders "must inform lounge staff that they
-      are accessing the lounge via Priority Pass Membership". International transactions must be enabled
-      on the card first.'
+    note: '"Present your Credit Card / Digital QR code available on the Priority Pass
+      app"; no separate Priority Pass card needed, but the Lounge T&C says cardholders
+      "must inform lounge staff that they are accessing the lounge via Priority Pass
+      Membership". International transactions must be enabled on the card first.'
   - type: fee
     amount: 1
     currency: USD
     applies_to: cardholder
     refundable: true
-    note: '"Visit validation charges of $1.00 will be debited from your credit card and it''ll get auto
-      reversed within 7 working days".'
+    note: '"Visit validation charges of $1.00 will be debited from your credit card
+      and it''ll get auto reversed within 7 working days".'
   - type: fee
     amount: 35
     currency: USD
     applies_to: guest
-    note: 'Lounge programme page: "A charge of USD 35 per person per visit will be charged for guests."'
+    note: 'Lounge programme page: "A charge of USD 35 per person per visit will be
+      charged for guests."'
   - type: add_on_cardholders
     covered: true
-    note: 'Lounge programme page: "Unlimited International lounge access for primary and add-on card holders".'
+    note: 'Lounge programme page: "Unlimited International lounge access for primary
+      and add-on card holders".'
   provenance:
     status: verified
     source: kotak-white-reserve-lounge-program
-    verified_at: 2026-11-14
-    verified_by: claude-code
-    notes: No start date for the benefit is given, so valid_from is the retrieval date. The product page
-      footnote says "w.e.f. 01st October, guest charges ... will be revised to $35 per guest, per visit"
-      without a year. Remodelled 2026-11-14 with fee/add-on rule types.
+    verified_at: '2026-12-18'
+    verified_by: codex

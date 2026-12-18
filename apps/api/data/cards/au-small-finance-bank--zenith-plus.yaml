@@ -1,48 +1,39 @@
-# Unverified: imported from a third-party lounge tracker on 2026-11-14.
-# Check every line against the cited source, then mark it verified.
 slug: au-small-finance-bank-zenith-plus
 bank: au-small-finance-bank
 name: Zenith+
 product_url: https://www.au.bank.in/content/dam/aubank/in/en/pdf/zenith-plus-credit-card/au-small-finance-bank-cc-airport-lounge-terms-conditions.pdf
 provenance:
-  status: unverified
+  status: verified
   source: au-small-finance-bank-zenith-plus-source
-  notes: 'Imported from a third-party lounge tracker (not re-checked: verify with the bank). AeroGuide
-    hasn''t checked it against the source yet.'
+  verified_at: 2026-12-18
+  verified_by: codex
+  notes: Confirmed against AU Bank Zenith+ product page and lounge terms.
 policies:
 - scope: domestic
-  valid_from: 2026-11-14
-  summary: 4 / quarter.
+  valid_from: 2026-04-10
+  summary: 4 complimentary domestic lounge visits per calendar quarter; Zenith+ is exempt from the ?50,000 spend condition.
   rules:
   - type: visit_quota
     count: 4
     period: quarter
-    ambiguous: true
-    note: Count as reported by a third-party tracker.
-  unmodelled_terms: 'Reported by a third-party lounge tracker and not yet checked by AeroGuide against
-    the bank''s own page. Confirm with the bank before relying on it. Condition reported: None — the bank''s
-    terms exempt Zenith+ from the ₹50,000 gate (add-on eligible); the count is the trackers'', verify.'
   provenance:
-    status: unverified
+    status: verified
     source: au-small-finance-bank-zenith-plus-source
-    notes: 'Imported from a third-party lounge tracker (not re-checked: verify with the bank). AeroGuide
-      hasn''t checked it against the source yet.'
+    verified_at: 2026-12-18
+    verified_by: codex
+    notes: AU's terms exempt Zenith+ from the domestic spend gate; issuer page confirms 4 visits per quarter.
 - scope: international
-  valid_from: 2026-11-14
-  summary: 4 / quarter via Priority Pass.
+  valid_from: 2026-04-10
+  summary: 4 complimentary international lounge visits per calendar quarter outside India via Priority Pass; visits within India are chargeable.
   rules:
   - type: program_entitlement
     program: priority-pass
-    ambiguous: true
   - type: visit_quota
     count: 4
     period: quarter
-    ambiguous: true
-    note: Count as reported by a third-party tracker.
-  unmodelled_terms: Reported by a third-party lounge tracker and not yet checked by AeroGuide against
-    the bank's own page. Confirm with the bank before relying on it.
   provenance:
-    status: unverified
-    source: au-small-finance-bank-zenith-plus-source
-    notes: 'Imported from a third-party lounge tracker (not re-checked: verify with the bank). AeroGuide
-      hasn''t checked it against the source yet.'
+    status: verified
+    source: au-small-finance-bank-priority-pass-terms
+    verified_at: 2026-12-18
+    verified_by: codex
+    notes: AU's Zenith+ page confirms 4 international visits per quarter via Priority Pass; usage within India is chargeable.

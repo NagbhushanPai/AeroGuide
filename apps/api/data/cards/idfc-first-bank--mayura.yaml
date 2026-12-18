@@ -1,48 +1,51 @@
-# Unverified: imported from a third-party lounge tracker on 2026-11-14.
-# Check every line against the cited source, then mark it verified.
 slug: idfc-first-bank-mayura
 bank: idfc-first-bank
 name: Mayura
-product_url: https://www.idfcfirst.bank.in/credit-card/benefits/lounge-access
+product_url: https://www.idfcfirstbank.com/content/dam/idfcfirstbank/pdf/Mayura/docs/Airport-Lounge.pdf
 provenance:
-  status: unverified
+  status: verified
   source: idfc-first-bank-mayura-source
-  notes: 'Imported from a third-party lounge tracker (not re-checked: verify with the bank). AeroGuide
-    hasn''t checked it against the source yet.'
+  verified_at: 2026-12-18
+  verified_by: codex
+  notes: Confirmed against IDFC FIRST Mayura airport lounge privileges; benefit is spend activated and shared with add-on cardholders.
 policies:
 - scope: domestic
-  valid_from: 2026-11-14
-  summary: 4 / quarter (+1 guest). The bank's lounge page lists 4 / quarter; its FAQ applies a ₹20,000 monthly
-    spend to the listed cards.
+  valid_from: 2026-06-18
+  summary: 4 complimentary Indian airport lounge visits per quarter, including one guest visit; shared with add-on cardholders and requires ?20,000 spend in the current calendar month for next month's access.
   rules:
   - type: visit_quota
     count: 4
     period: quarter
-    ambiguous: true
-    note: Count as reported by a third-party tracker.
-  unmodelled_terms: 'Reported by a third-party lounge tracker and not yet checked by AeroGuide against
-    the bank''s own page. Confirm with the bank before relying on it. Condition reported: The bank''s
-    lounge page lists 4 / quarter; its FAQ applies a ₹20,000 monthly spend to the listed cards — verify
-    whether Mayura is gated.'
+  - type: spend_gate
+    amount: 20000
+    window: previous_month
+  - type: guest_allowance
+    count: 1
+    period: quarter
+    note: One of the four quarterly visits may be used for one guest.
+  - type: add_on_cardholders
+    covered: true
   provenance:
-    status: unverified
+    status: verified
     source: idfc-first-bank-mayura-source
-    notes: 'Imported from a third-party lounge tracker (not re-checked: verify with the bank). AeroGuide hasn''t
-      checked it against the source yet. Summary review note moved from the summary: Whether Mayura is gated
-      by the ₹20,000 monthly spend needs checking.'
+    verified_at: 2026-12-18
+    verified_by: codex
+    notes: IDFC FIRST terms confirm the monthly spend trigger and one included guest visit within the shared quarterly Indian lounge quota.
 - scope: international
-  valid_from: 2026-11-14
-  summary: 4 / quarter.
+  valid_from: 2026-06-18
+  summary: 4 complimentary visits per quarter at select global airport terminals, shared with add-on cardholders; requires ?20,000 spend in the current calendar month for next month's access.
   rules:
   - type: visit_quota
     count: 4
     period: quarter
-    ambiguous: true
-    note: Count as reported by a third-party tracker.
-  unmodelled_terms: Reported by a third-party lounge tracker and not yet checked by AeroGuide against
-    the bank's own page. Confirm with the bank before relying on it.
+  - type: spend_gate
+    amount: 20000
+    window: previous_month
+  - type: add_on_cardholders
+    covered: true
   provenance:
-    status: unverified
+    status: verified
     source: idfc-first-bank-mayura-source
-    notes: 'Imported from a third-party lounge tracker (not re-checked: verify with the bank). AeroGuide
-      hasn''t checked it against the source yet.'
+    verified_at: 2026-12-18
+    verified_by: codex
+    notes: IDFC FIRST terms confirm four quarterly global visits shared among the primary and add-on cardholders.

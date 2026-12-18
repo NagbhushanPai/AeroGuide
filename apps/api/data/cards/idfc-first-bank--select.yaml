@@ -1,30 +1,29 @@
-# Unverified: imported from a third-party lounge tracker on 2026-11-14.
-# Check every line against the cited source, then mark it verified.
 slug: idfc-first-bank-select
 bank: idfc-first-bank
 name: Select
-product_url: https://www.idfcfirst.bank.in/credit-card/benefits/lounge-access
+product_url: https://www.idfcfirstbank.com/content/dam/IDFCFirstBank/credit-cards/FIRSTSelectCreditCard/FIRST-Select-Privileges.pdf
 provenance:
-  status: unverified
-  source: idfc-first-bank-mayura-source
-  notes: Imported from a third-party lounge tracker (checked 4 Oct 2026). AeroGuide hasn't checked it
-    against the source yet.
+  status: verified
+  source: idfc-first-bank-select-source
+  verified_at: 2026-12-18
+  verified_by: codex
+  notes: Confirmed against IDFC FIRST Select privileges and the bank's current lounge access page.
 policies:
 - scope: domestic
-  valid_from: 2026-10-04
-  summary: '1 / quarter. From Apr 2026: spend ₹20,000 in the calendar month for the next month''s access
-    (was 2 / quarter).'
+  valid_from: 2026-06-18
+  summary: 1 complimentary domestic airport lounge visit per quarter, shared with add-on cardholders; requires ?20,000 spend in the current calendar month for next month's access.
   rules:
   - type: visit_quota
     count: 1
     period: quarter
-    ambiguous: true
-    note: Count as reported by a third-party tracker.
-  unmodelled_terms: 'Reported by a third-party lounge tracker and not yet checked by AeroGuide against
-    the bank''s own page. Confirm with the bank before relying on it. Condition reported: From Apr 2026:
-    spend ₹20,000 in the calendar month for the next month''s access (was 2 / quarter).'
+  - type: spend_gate
+    amount: 20000
+    window: previous_month
+  - type: add_on_cardholders
+    covered: true
   provenance:
-    status: unverified
-    source: idfc-first-bank-mayura-source
-    notes: Imported from a third-party lounge tracker (checked 4 Oct 2026). AeroGuide hasn't checked it
-      against the source yet.
+    status: verified
+    source: idfc-first-bank-select-source
+    verified_at: 2026-12-18
+    verified_by: codex
+    notes: Current bank terms confirm one visit per quarter, a ?20,000 monthly spend trigger, and shared eligibility for add-on cards.

@@ -1,49 +1,47 @@
-# Unverified: imported from a third-party lounge tracker on 2026-11-14.
-# Check every line against the cited source, then mark it verified.
 slug: au-small-finance-bank-ixigo-au
 bank: au-small-finance-bank
 name: ixigo AU
-product_url: https://www.au.bank.in/
+product_url: https://www.au.bank.in/personal-banking/credit-cards/ixigo-au-credit-card
 provenance:
-  status: unverified
+  status: verified
   source: au-small-finance-bank-ixigo-au-source
-  notes: 'Imported from a third-party lounge tracker (not re-checked: verify with the bank). AeroGuide
-    hasn''t checked it against the source yet.'
+  verified_at: 2026-12-18
+  verified_by: codex
+  notes: Confirmed against AU Bank ixigo AU product page and domestic/Priority Pass terms.
 policies:
 - scope: domestic
-  valid_from: 2026-11-14
-  summary: 2 / quarter. Spend ₹50,000 in the previous quarter.
+  valid_from: 2026-04-13
+  summary: 2 complimentary domestic lounge visits per calendar quarter for the primary cardholder after spending ₹50,000 in the previous calendar quarter.
   rules:
   - type: visit_quota
     count: 2
     period: quarter
-    ambiguous: true
-    note: Count as reported by a third-party tracker.
-  unmodelled_terms: 'Reported by a third-party lounge tracker and not yet checked by AeroGuide against
-    the bank''s own page. Confirm with the bank before relying on it. Condition reported: Spend ₹50,000
-    in the previous quarter — verify.'
+  - type: spend_gate
+    amount: 50000
+    window: previous_calendar_quarter
+  - type: add_on_cardholders
+    covered: false
   provenance:
-    status: unverified
-    source: au-small-finance-bank-ixigo-au-source
-    notes: 'Imported from a third-party lounge tracker (not re-checked: verify with the bank). AeroGuide hasn''t
-      checked it against the source yet. Summary review note moved from the summary: The tracker flagged this
-      spend condition for checking (''verify'').'
+    status: verified
+    source: au-small-finance-bank-domestic-lounge-terms
+    verified_at: 2026-12-18
+    verified_by: codex
+    notes: AU terms effective 13 April 2026 require ₹50,000 net retail spend in a calendar quarter for 2 visits in the subsequent quarter; primary cardholders only.
 - scope: international
-  valid_from: 2026-11-14
-  summary: 1 / year via Priority Pass (on request).
+  valid_from: 2026-10-04
+  summary: 1 complimentary international lounge visit per year outside India via Priority Pass, issued on request.
   rules:
   - type: program_entitlement
     program: priority-pass
-    ambiguous: true
   - type: visit_quota
     count: 1
     period: year
-    ambiguous: true
-    note: Count as reported by a third-party tracker.
-  unmodelled_terms: Reported by a third-party lounge tracker and not yet checked by AeroGuide against
-    the bank's own page. Confirm with the bank before relying on it.
+    note: Priority Pass usage within India is chargeable; membership is issued on request.
+  - type: add_on_cardholders
+    covered: false
   provenance:
-    status: unverified
-    source: au-small-finance-bank-ixigo-au-source
-    notes: 'Imported from a third-party lounge tracker (not re-checked: verify with the bank). AeroGuide
-      hasn''t checked it against the source yet.'
+    status: verified
+    source: au-small-finance-bank-priority-pass-terms
+    verified_at: 2026-12-18
+    verified_by: codex
+    notes: AU Priority Pass terms list one annual international visit for ixigo AU and primary-only membership.

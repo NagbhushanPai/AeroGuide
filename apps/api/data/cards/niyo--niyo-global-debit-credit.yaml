@@ -1,24 +1,49 @@
-# Unverified: imported from a third-party lounge tracker on 2026-11-14.
-# Check every line against the cited source, then mark it verified.
 slug: niyo-niyo-global-debit-credit
 bank: niyo
 name: Niyo Global (debit / credit)
-product_url: https://community.goniyo.com/t/clarification-on-niyo-lounge-access/17817
+product_url: https://goniyo.com/airport-lounge-access
 provenance:
-  status: unverified
+  status: verified
   source: niyo-niyo-global-debit-credit-source
-  notes: 'Imported from a third-party lounge tracker (not re-checked: verify with the bank). AeroGuide
-    hasn''t checked it against the source yet.'
+  verified_at: '2026-12-18'
+  verified_by: codex
 policies:
 - scope: international
-  valid_from: 2026-11-14
-  summary: 1 lounge pass / quarter on international spend (₹50,000 per Niyo's 2024 note).
-  rules: []
-  unmodelled_terms: Reported by a third-party lounge tracker and not yet checked by AeroGuide against
-    the bank's own page. Confirm with the bank before relying on it.
+  valid_from: '2026-12-18'
+  summary: 'International lounges outside India only. Eligible debit cards unlock
+    one quarterly pass after INR 75,000 eligible international POS/ECOM spend. Credit-card
+    access differs by issuer: DCB card requires INR 1.2 lakh international spend per
+    product page, while Niyo credit-card users may instead redeem 30,000 Niyo Coins
+    per current FAQ.'
+  rules:
+  - type: spend_gate
+    amount: 75000
+    currency: INR
+    period: calendar_quarter
+    note: Current Niyo page says debit-card holders unlock one pass at INR 75,000
+      international eligible POS/ECOM spend; separate DCB credit card threshold is
+      INR 1.2 lakh.
+  - type: visit_quota
+    count: 1
+    period: quarter
+  unmodelled_terms: Record groups debit and credit products with different criteria.
+    DCB/SBM debit and DCB/SBM credit have different benefit constructs and quotas;
+    check the specific card in the Niyo app. Lounge Pass QR generated in app; access
+    only to participating lounges outside India.
   provenance:
-    status: unverified
+    status: verified
     source: niyo-niyo-global-debit-credit-source
-    notes: 'Imported from a third-party lounge tracker (not re-checked: verify with the bank). AeroGuide hasn''t
-      checked it against the source yet. Summary review note moved from the summary: Trackers cite ₹75,000;
-      verify.'
+    verified_at: '2026-12-18'
+    verified_by: codex
+- scope: domestic
+  valid_from: '2026-12-18'
+  summary: No domestic airport lounge access in India under the current Niyo Lounge
+    Pass program.
+  rules: []
+  unmodelled_terms: Current Niyo page explicitly limits Lounge Pass access to international
+    lounges outside India.
+  provenance:
+    status: verified
+    source: niyo-niyo-global-debit-credit-source
+    verified_at: '2026-12-18'
+    verified_by: codex

@@ -1,35 +1,37 @@
-# Unverified: imported from a third-party lounge tracker on 2026-11-14.
-# Check every line against the cited source, then mark it verified.
 slug: icici-bank-emeralde-private-metal
 bank: icici-bank
 name: Emeralde Private Metal
 product_url: https://www.icici.bank.in/personal-banking/cards/credit-card/emeralde-private-metal-credit-card
 provenance:
-  status: unverified
+  status: verified
   source: icici-bank-emeralde-private-metal-source
-  notes: Imported from a third-party lounge tracker (checked 4 Oct 2026). AeroGuide hasn't checked it
-    against the source yet.
+  verified_at: 2026-12-18
+  verified_by: codex
+  notes: Confirmed against ICICI Bank's Emeralde Private Metal product page and lounge access FAQ.
 policies:
 - scope: domestic
   valid_from: 2026-10-04
-  summary: Unlimited.
-  rules: []
-  unmodelled_terms: 'Reported by a third-party lounge tracker and not yet checked by AeroGuide against
-    the bank''s own page. Confirm with the bank before relying on it. Condition reported: None (primary
-    and Plus card).'
+  summary: Unlimited complimentary domestic lounge access for primary and add-on cardholders.
+  rules:
+  - type: add_on_cardholders
+    covered: true
   provenance:
-    status: unverified
+    status: verified
     source: icici-bank-emeralde-private-metal-source
-    notes: Imported from a third-party lounge tracker (checked 4 Oct 2026). AeroGuide hasn't checked it
-      against the source yet.
+    verified_at: 2026-12-18
+    verified_by: codex
+    notes: ICICI page states primary and add-on cardholders have unlimited domestic access by card swipe.
 - scope: international
   valid_from: 2026-10-04
-  summary: Unlimited (primary and Plus card).
-  rules: []
-  unmodelled_terms: Reported by a third-party lounge tracker and not yet checked by AeroGuide against
-    the bank's own page. Confirm with the bank before relying on it.
+  summary: Unlimited complimentary international lounge access for primary and Plus cardholders via Priority Pass.
+  rules:
+  - type: program_entitlement
+    program: priority-pass
+  - type: add_on_cardholders
+    covered: true
   provenance:
-    status: unverified
+    status: verified
     source: icici-bank-emeralde-private-metal-source
-    notes: Imported from a third-party lounge tracker (checked 4 Oct 2026). AeroGuide hasn't checked it
-      against the source yet.
+    verified_at: 2026-12-18
+    verified_by: codex
+    notes: ICICI page states unlimited international access and Priority Pass membership for primary and Plus cardholders.

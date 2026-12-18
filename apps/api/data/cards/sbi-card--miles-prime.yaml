@@ -1,50 +1,41 @@
-# Unverified: imported from a third-party lounge tracker on 2026-11-14.
-# Check every line against the cited source, then mark it verified.
 slug: sbi-card-miles-prime
 bank: sbi-card
 name: Miles Prime
-product_url: https://www.sbicard.com/en/blog/detail/miles-blog-1
-provenance:
-  status: unverified
+product_url: https://www.sbicard.com/en/personal/credit-cards/sbi-card-miles-prime.html
+provenance: &id001
+  status: verified
   source: sbi-card-miles-prime-source
-  notes: 'Imported from a third-party lounge tracker (not re-checked: verify with the bank). AeroGuide
-    hasn''t checked it against the source yet.'
+  verified_at: '2026-12-18'
+  verified_by: codex
 policies:
 - scope: domestic
-  valid_from: 2026-11-14
-  summary: 2 / quarter (8 / year) + extra visits on spend. Base visits unconditional; +1 domestic visit
-    per ₹1 lakh spent, capped.
+  valid_from: '2026-12-18'
+  summary: 'SBI Card MILES PRIME domestic lounge access is spend based: bank terms
+    describe complimentary visits/vouchers for every INR 1 lakh spent, and the card
+    is included in the network managed domestic lounge program. A fixed unconditional
+    quota is not stated.'
   rules:
-  - type: visit_quota
-    count: 2
-    period: quarter
-    ambiguous: true
-    note: Count as reported by a third-party tracker.
-  unmodelled_terms: 'Reported by a third-party lounge tracker and not yet checked by AeroGuide against
-    the bank''s own page. Confirm with the bank before relying on it. Condition reported: Base visits
-    unconditional; +1 domestic visit per ₹1 lakh spent, capped — verify the current cap.'
-  provenance:
-    status: unverified
-    source: sbi-card-miles-prime-source
-    notes: 'Imported from a third-party lounge tracker (not re-checked: verify with the bank). AeroGuide hasn''t
-      checked it against the source yet. Summary review note moved from the summary: The current cap needs
-      checking.'
+  - type: spend_gate
+    amount: 100000
+    currency: INR
+    period: membership_year
+    note: Current MILES terms state lounge vouchers for every INR 1 lakh spent; validate
+      eligible spend and vouchers in the SBI Card account.
+  unmodelled_terms: The current MILES terms table lists the domestic visit count as
+    12 per INR 1 lakh spend for MILES PRIME, but its surrounding terms describe visits/vouchers
+    on each INR 1 lakh and do not define an annual cap in the source text. Do not
+    interpret as an unconditional annual quota.
+  provenance: *id001
 - scope: international
-  valid_from: 2026-11-14
-  summary: 4 / year via Priority Pass.
+  valid_from: '2026-12-18'
+  summary: 4 complimentary Priority Pass visits per year outside India for the primary
+    cardholder; visits beyond the quota are chargeable.
   rules:
   - type: program_entitlement
     program: priority-pass
-    ambiguous: true
   - type: visit_quota
     count: 4
     period: year
-    ambiguous: true
-    note: Count as reported by a third-party tracker.
-  unmodelled_terms: Reported by a third-party lounge tracker and not yet checked by AeroGuide against
-    the bank's own page. Confirm with the bank before relying on it.
-  provenance:
-    status: unverified
-    source: sbi-card-miles-prime-source
-    notes: 'Imported from a third-party lounge tracker (not re-checked: verify with the bank). AeroGuide
-      hasn''t checked it against the source yet.'
+  - type: add_on_cardholders
+    covered: false
+  provenance: *id001

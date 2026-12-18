@@ -1,47 +1,44 @@
-# Unverified: imported from a third-party lounge tracker on 2026-11-14.
-# Check every line against the cited source, then mark it verified.
 slug: hdfc-bank-diners-club-privilege
 bank: hdfc-bank
+network: diners
 name: Diners Club Privilege
 product_url: https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/diners-privilege-credit-card/pdf/diners-privilege-update-faq-and-tnc.pdf
 provenance:
-  status: unverified
-  source: hdfc-bank-diners-club-privilege-source
-  notes: Imported from a third-party lounge tracker (checked 4 Oct 2026). AeroGuide hasn't checked it
-    against the source yet.
+  status: verified
+  source: hdfc-dcb-page
+  verified_at: 2026-12-17
+  verified_by: claude-code
+  notes: Verified against HDFC Bank Diners Club Privilege terms PDF dated 2026-11-14.
 policies:
 - scope: domestic
-  valid_from: 2026-10-04
-  summary: '2 / quarter (vouchers). From 1 Jul 2026: spend ₹60,000 in the previous calendar quarter; generate
-    the vouchers on SmartBuy, valid to the end of the next quarter.'
+  valid_from: 2026-11-14
+  summary: 2 complimentary lounge visits per quarter after spending ₹60,000 in the previous calendar quarter; vouchers generated on SmartBuy, valid to end of next quarter.
   rules:
   - type: visit_quota
     count: 2
     period: quarter
-    ambiguous: true
-    note: Count as reported by a third-party tracker.
-  unmodelled_terms: 'Reported by a third-party lounge tracker and not yet checked by AeroGuide against
-    the bank''s own page. Confirm with the bank before relying on it. Condition reported: From 1 Jul 2026:
-    spend ₹60,000 in the previous calendar quarter; generate the vouchers on SmartBuy, valid to the end
-    of the next quarter.'
+    note: Spend ₹60,000 in previous calendar quarter to generate vouchers on SmartBuy.
+  - type: spend_gate
+    amount: 60000
+    window: previous_calendar_quarter
+    note: EMI transactions are not included. Transaction settlement date will only be considered.
   provenance:
-    status: unverified
-    source: hdfc-bank-diners-club-privilege-source
-    notes: Imported from a third-party lounge tracker (checked 4 Oct 2026). AeroGuide hasn't checked it
-      against the source yet.
+    status: verified
+    source: hdfc-dcb-lounge-tnc-pdf
+    verified_at: 2026-12-17
+    verified_by: claude-code
+    notes: Terms dated 08.12.2025; remodelled 2026-12-17 with rule types.
 - scope: international
-  valid_from: 2026-10-04
-  summary: 1 / quarter (voucher, same spend gate).
+  valid_from: 2026-11-14
+  summary: 1 complimentary lounge visit per quarter (same spend gate).
   rules:
   - type: visit_quota
     count: 1
     period: quarter
-    ambiguous: true
-    note: Count as reported by a third-party tracker.
-  unmodelled_terms: Reported by a third-party lounge tracker and not yet checked by AeroGuide against
-    the bank's own page. Confirm with the bank before relying on it.
+    note: Spend ₹60,000 in previous calendar quarter for lounge access.
   provenance:
-    status: unverified
-    source: hdfc-bank-diners-club-privilege-source
-    notes: Imported from a third-party lounge tracker (checked 4 Oct 2026). AeroGuide hasn't checked it
-      against the source yet.
+    status: verified
+    source: hdfc-dcb-lounge-tnc-pdf
+    verified_at: 2026-12-17
+    verified_by: claude-code
+    notes: International lounge access via Diners Club network.

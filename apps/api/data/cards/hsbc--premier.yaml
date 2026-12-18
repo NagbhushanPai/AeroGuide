@@ -1,34 +1,35 @@
-# Unverified: imported from a third-party lounge tracker on 2026-11-14.
-# Check every line against the cited source, then mark it verified.
 slug: hsbc-premier
 bank: hsbc
 name: Premier
-product_url: https://www.hsbc.co.in/credit-cards/products/premier/
+product_url: https://www.hsbc.bank.in/credit-cards/products/premier/
 provenance:
-  status: unverified
+  status: verified
   source: hsbc-premier-source
-  notes: Imported from a third-party lounge tracker (checked 4 Oct 2026). AeroGuide hasn't checked it
-    against the source yet.
+  verified_at: 2026-12-18
+  verified_by: codex
+  notes: HSBC product page confirms unlimited domestic and international lounge access for cardholders and 8 international guest visits. The bank page does not state visit-period mechanics beyond the guest annual quota.
 policies:
 - scope: domestic
   valid_from: 2026-10-04
-  summary: Unlimited.
+  summary: Unlimited complimentary domestic lounge access for cardholders.
   rules: []
-  unmodelled_terms: 'Reported by a third-party lounge tracker and not yet checked by AeroGuide against
-    the bank''s own page. Confirm with the bank before relying on it. Condition reported: None.'
   provenance:
-    status: unverified
+    status: verified
     source: hsbc-premier-source
-    notes: Imported from a third-party lounge tracker (checked 4 Oct 2026). AeroGuide hasn't checked it
-      against the source yet.
+    verified_at: 2026-12-18
+    verified_by: codex
+    notes: Confirmed against HSBC India Premier product page. The bank does not state a specific start date; the existing record's 2026-10-04 effective date is retained.
 - scope: international
   valid_from: 2026-10-04
-  summary: Unlimited + 8 guest visits / year.
-  rules: []
-  unmodelled_terms: Reported by a third-party lounge tracker and not yet checked by AeroGuide against
-    the bank's own page. Confirm with the bank before relying on it.
+  summary: Unlimited complimentary international lounge access for cardholders, plus 8 guest visits per year.
+  rules:
+  - type: guest_allowance
+    count: 8
+    period: year
+    note: HSBC's Premier product page specifies 8 international guest visits; the counting period is stated on the page as yearly.
   provenance:
-    status: unverified
+    status: verified
     source: hsbc-premier-source
-    notes: Imported from a third-party lounge tracker (checked 4 Oct 2026). AeroGuide hasn't checked it
-      against the source yet.
+    verified_at: 2026-12-18
+    verified_by: codex
+    notes: Confirmed against HSBC India Premier product page. The bank does not state a specific start date; the existing record's 2026-10-04 effective date is retained.
