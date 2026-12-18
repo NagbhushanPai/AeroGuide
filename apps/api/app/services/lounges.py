@@ -15,8 +15,9 @@ from dataclasses import dataclass, field
 from datetime import date
 from typing import Any
 
+from geoalchemy2 import Geometry
 from pydantic import TypeAdapter
-from sqlalchemy import and_, or_, select
+from sqlalchemy import and_, cast, func, or_, select
 from sqlalchemy.ext.asyncio import AsyncConnection
 from sqlalchemy.orm import aliased
 
@@ -104,6 +105,8 @@ class CatLounge:
     scope: str
     side: str
     direction: str
+    lat: float | None
+    lon: float | None
     status: _Status
     accepts: tuple[engine.Acceptance, ...]
 
@@ -216,6 +219,8 @@ async def _load_catalogue(conn: AsyncConnection) -> Catalogue:
                 Lounge.scope,
                 Lounge.side,
                 Lounge.direction,
+                func.ST_Y(cast(Lounge.location, Geometry)).label("lat"),
+                func.ST_X(cast(Lounge.location, Geometry)).label("lon"),
                 Lounge.verification_status,
                 Lounge.verified_at,
                 Lounge.reverify_after_days,
@@ -235,6 +240,8 @@ async def _load_catalogue(conn: AsyncConnection) -> Catalogue:
             scope=r.scope.value,
             side=r.side.value,
             direction=r.direction.value,
+            lat=r.lat,
+            lon=r.lon,
             status=_Status(r.verification_status, r.verified_at, r.reverify_after_days),
             accepts=tuple(accepts.get(r.id, [])),
         )
@@ -317,6 +324,8 @@ def _summary(cat: Catalogue, lg: CatLounge, on: date, today: date) -> LoungeSumm
         scope=lg.scope,
         side=lg.side,
         direction=lg.direction,
+        lat=lg.lat,
+        lon=lg.lon,
         status=lg.status.display(today),
         programs=_brief(cat, (a.program for a in lg.accepts if a.in_force(on))),
     )

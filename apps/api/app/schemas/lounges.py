@@ -49,6 +49,8 @@ class LoungeSummary(BaseModel):
     scope: Literal["domestic", "international", "both"]
     side: Literal["airside", "landside"]
     direction: Literal["departures", "arrivals", "transit"]
+    lat: float | None = None
+    lon: float | None = None
     status: DisplayStatus = Field(description="Verification status of the lounge record")
     programs: list[ProgramBrief] = Field(description="Programmes accepted today")
 

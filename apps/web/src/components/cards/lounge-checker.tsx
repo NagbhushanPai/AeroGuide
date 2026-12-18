@@ -1,9 +1,10 @@
 "use client";
 
 import { useMutation } from "@tanstack/react-query";
+import dynamic from "next/dynamic";
 import { ShieldCheck } from "lucide-react";
 import { useSearchParams } from "next/navigation";
-import { useEffect, useId, useRef, useState, useSyncExternalStore } from "react";
+import { useEffect, useId, useMemo, useRef, useState, useSyncExternalStore } from "react";
 
 import { WakingMessage } from "@/components/data/waking-message";
 import { ErrorState } from "@/components/data/error-state";
@@ -40,6 +41,11 @@ import { CheckerResults } from "./checker-results";
 type CardFacts = { visits: string; spend: string };
 /** The last answer, with the request it answers (to spot later form changes). */
 type Answer = { data: EligibilityResponse | null; key: string; airport: string };
+
+const AirportTerrain = dynamic(() => import("./airport-terrain"), {
+  ssr: false,
+  loading: () => <p className="text-xs text-muted-foreground">Loading terrain view</p>,
+});
 
 const inputClass =
   "h-10 w-full rounded-md border bg-background px-3 text-base outline-none focus-visible:ring-3 focus-visible:ring-ring/50 aria-invalid:border-destructive sm:text-sm";
@@ -203,6 +209,17 @@ export function LoungeChecker() {
     if (blocker || check.isPending) return;
     run(buildRequest());
   }
+
+  const terrainLounges = useMemo(
+    () =>
+      answer?.data?.results
+        .flatMap((cardResult) => cardResult.lounges.map((loungeResult) => loungeResult.lounge))
+        .filter(
+          (lounge, index, all) =>
+            lounge.iata === airport && all.findIndex((item) => item.slug === lounge.slug) === index,
+        ) ?? [],
+    [answer, airport],
+  );
 
   const cardList = cards.data?.items ?? [];
   const cardsUnavailable =
@@ -383,6 +400,12 @@ export function LoungeChecker() {
         {check.isPending && waking ? <WakingMessage /> : null}
       </form>
 
+      {airport ? (
+        <AirportTerrain
+          airport={airports.data?.find((item) => item.iata === airport) ?? null}
+          lounges={terrainLounges}
+        />
+      ) : null}
       {check.isError ? (
         <ErrorState
           title="Couldn't run the check"
