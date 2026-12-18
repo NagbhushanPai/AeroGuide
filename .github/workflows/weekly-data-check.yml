@@ -23,6 +23,7 @@ jobs:
         working-directory: apps/api
     env:
       GH_TOKEN: ${{ github.token }}
+      AEROGUIDE_DATABASE_URL: ${{ secrets.AEROGUIDE_DATABASE_URL }}
     steps:
       - uses: actions/checkout@v4
       - uses: astral-sh/setup-uv@v6
@@ -51,6 +52,14 @@ jobs:
           uv run --no-dev python -m app.jobs.data_check
           --previous "$RUNNER_TEMP/previous.md"
           --output "$RUNNER_TEMP/report.md"
+
+      - name: Add recent refusal priority
+        if: always()
+        run: |
+          if [ ! -s "$RUNNER_TEMP/report.md" ]; then
+            echo "The data check crashed before writing a report; see the job log." > "$RUNNER_TEMP/report.md"
+          fi
+          uv run --no-dev python -m app.jobs.refusals --days 30 >> "$RUNNER_TEMP/report.md"
 
       - name: Open or update the issue
         if: always()

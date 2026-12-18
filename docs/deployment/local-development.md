@@ -58,6 +58,7 @@ pnpm dev:web    # http://localhost:3000
 | API | `ENVIRONMENT` | `local`, `test`, `preview` or `production` |
 | API | `LOG_LEVEL` | Default `INFO` |
 | API | `DATABASE_URL` | `postgresql+asyncpg://…`. Local default matches `docker-compose.yml` |
+| GitHub Actions | `AEROGUIDE_DATABASE_URL` | Optional Actions secret pointing to the existing API Postgres database. The weekly data-check issue ranks recent lounge refusals with it; `pnpm refusals` uses it locally. No new database service is needed. |
 | API | `REDIS_URL` | `redis://…` locally, `rediss://…` for Upstash |
 | API | `CORS_ORIGINS` | Comma-separated browser origins |
 | API | `POSITION_PROVIDERS` | Comma-separated, tried in order. Default `adsblol,adsbfi,opensky`; `demo` runs alone |

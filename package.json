@@ -16,6 +16,7 @@
     "seed": "cd apps/api && uv run python -m app.seed",
     "seed:check": "cd apps/api && uv run python -m app.seed --check",
     "data-check": "cd apps/api && uv run python -m app.jobs.data_check --output data-check-report.md",
+    "refusals": "cd apps/api && uv run python -m app.jobs.refusals --days 30",
     "lint": "pnpm lint:web && pnpm lint:api",
     "lint:web": "pnpm --filter web lint",
     "lint:api": "cd apps/api && uv run ruff check . && uv run ruff format --check .",
