@@ -1,11 +1,25 @@
 "use client";
 
-import { ChevronDown, CircleCheck, CircleHelp, CircleX, Info, type LucideIcon } from "lucide-react";
+import {
+  ChevronDown,
+  CircleCheck,
+  CircleHelp,
+  CircleX,
+  Flag,
+  Info,
+  type LucideIcon,
+} from "lucide-react";
 import Link from "next/link";
-import type { Ref } from "react";
+import { useState, type Ref } from "react";
+import { useNow } from "@/hooks/use-now";
 
 import { EligibilityBadge } from "@/components/lounges/eligibility-badge";
-import type { CheckOut, EligibilityResponse, EligibilityStatus } from "@/lib/api/client";
+import {
+  reportRefusal,
+  type CheckOut,
+  type EligibilityResponse,
+  type EligibilityStatus,
+} from "@/lib/api/client";
 import { formatTravelDate, resultsByLounge, type CardVerdict, type LoungeRow } from "@/lib/checker";
 import { entryLabel } from "@/lib/lounges";
 import { cn } from "@/lib/utils";
@@ -17,6 +31,7 @@ const CHECK_ICON: Record<EligibilityStatus, { icon: LucideIcon; label: string; t
 };
 
 const headingClass = "scroll-mt-20 text-xl font-semibold outline-none";
+const STALE_AFTER_DAYS = 90;
 
 export function CheckerResults({
   data,
@@ -142,50 +157,175 @@ function CardVerdictItem({
   verdict: CardVerdict;
   open: boolean;
 }) {
+  const lastChecked = card.last_checked ?? null;
+  const now = useNow();
+  const stale =
+    lastChecked !== null &&
+    now !== null &&
+    now - Date.parse(`${lastChecked}T00:00:00Z`) > STALE_AFTER_DAYS * 24 * 60 * 60 * 1000;
   return (
-    <details open={open} className="group rounded-lg border bg-background">
-      <summary className="flex min-h-11 cursor-pointer list-none items-center gap-2 rounded-lg px-3 py-2 outline-none focus-visible:ring-3 focus-visible:ring-ring/50 [&::-webkit-details-marker]:hidden">
-        <EligibilityBadge status={r.status} />
-        <span className="min-w-0 flex-1 text-sm">
-          {card.name}
-          <span className="text-muted-foreground"> · {card.bank.name}</span>
-        </span>
-        <ChevronDown
-          aria-hidden="true"
-          className="size-4 shrink-0 text-muted-foreground transition-transform group-open:rotate-180"
-        />
-        <span className="sr-only">Why</span>
-      </summary>
-      <div className="space-y-2 border-t px-3 py-3">
-        <ul className="space-y-2">
-          {r.checks.map((c, i) => (
-            <CheckLine key={i} check={c} />
+    <div className="rounded-lg border bg-background">
+      <details open={open} className="group">
+        <summary className="flex min-h-11 cursor-pointer list-none items-center gap-2 rounded-lg px-3 py-2 outline-none focus-visible:ring-3 focus-visible:ring-ring/50 [&::-webkit-details-marker]:hidden">
+          <EligibilityBadge status={r.status} />
+          <span className="min-w-0 flex-1 text-sm">
+            {card.name}
+            <span className="text-muted-foreground"> · {card.bank.name}</span>
+          </span>
+          <ChevronDown
+            aria-hidden="true"
+            className="size-4 shrink-0 text-muted-foreground transition-transform group-open:rotate-180"
+          />
+          <span className="sr-only">Why</span>
+        </summary>
+        <div className="space-y-2 border-t px-3 py-3">
+          <ul className="space-y-2">
+            {r.checks.map((c, i) => (
+              <CheckLine key={i} check={c} />
+            ))}
+          </ul>
+          {r.notes.map((n, i) => (
+            <p key={i} className="flex items-start gap-2 text-xs text-muted-foreground">
+              <Info aria-hidden="true" className="mt-0.5 size-3.5 shrink-0" />
+              {n}
+            </p>
           ))}
-        </ul>
-        {r.notes.map((n, i) => (
-          <p key={i} className="flex items-start gap-2 text-xs text-muted-foreground">
-            <Info aria-hidden="true" className="mt-0.5 size-3.5 shrink-0" />
-            {n}
+          {r.entry.length ? (
+            <p className="text-xs text-muted-foreground">
+              How to get in: {r.entry.map(entryLabel).join("; ")}
+            </p>
+          ) : null}
+          {r.policy_summary ? (
+            <p className="text-xs text-muted-foreground">Benefit: {r.policy_summary}</p>
+          ) : null}
+          <p className="text-xs">
+            <Link
+              href={`/cards/${card.slug}`}
+              className="underline underline-offset-2 hover:text-primary"
+            >
+              {card.name}: full benefit and sources
+            </Link>
           </p>
-        ))}
-        {r.entry.length ? (
-          <p className="text-xs text-muted-foreground">
-            How to get in: {r.entry.map(entryLabel).join("; ")}
-          </p>
-        ) : null}
-        {r.policy_summary ? (
-          <p className="text-xs text-muted-foreground">Benefit: {r.policy_summary}</p>
-        ) : null}
-        <p className="text-xs">
-          <Link
-            href={`/cards/${card.slug}`}
-            className="underline underline-offset-2 hover:text-primary"
+        </div>
+      </details>
+      <p className="flex flex-wrap items-center gap-x-2 gap-y-1 border-t px-3 py-2 text-xs text-muted-foreground">
+        <span>
+          Last checked {lastChecked ? formatTravelDate(lastChecked) : "date not recorded"}
+        </span>
+        {stale ? <span className="text-warning">? Older than {STALE_AFTER_DAYS} days</span> : null}
+        <span aria-hidden="true">?</span>
+        {card.source_url ? (
+          <a
+            href={card.source_url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-medium text-primary underline underline-offset-2"
           >
-            {card.name}: full benefit and sources
-          </Link>
-        </p>
-      </div>
-    </details>
+            Bank T&amp;C
+          </a>
+        ) : (
+          <span>No source on file</span>
+        )}
+      </p>
+      <RefusalButton
+        card={card.slug}
+        lounge={r.lounge.slug}
+        program={r.via_programs[0]}
+        airport={r.lounge.iata}
+        status={r.status}
+        message={r.checks.map((check) => check.message).join(" ")}
+      />
+    </div>
+  );
+}
+
+function RefusalButton({
+  card,
+  lounge,
+  program,
+  airport,
+  status,
+  message,
+}: {
+  card: string;
+  lounge: string;
+  program?: string;
+  airport: string;
+  status: EligibilityStatus;
+  message: string;
+}) {
+  const [note, setNote] = useState("");
+  const [noteOpen, setNoteOpen] = useState(false);
+  const [result, setResult] = useState<string | null>(null);
+  const [error, setError] = useState<string | null>(null);
+  const [busy, setBusy] = useState(false);
+
+  async function send() {
+    setBusy(true);
+    setError(null);
+    try {
+      let sessionId = sessionStorage.getItem("aeroguide-refusal-session");
+      if (!sessionId) {
+        sessionId = crypto.randomUUID();
+        sessionStorage.setItem("aeroguide-refusal-session", sessionId);
+      }
+      const response = await reportRefusal(
+        { card, lounge, program, airport, answer: { status, message }, note: note || undefined },
+        sessionId,
+      );
+      setResult(
+        response.duplicate
+          ? "Already recorded for this session today."
+          : "Thanks. Report recorded.",
+      );
+    } catch {
+      setError("Could not send the report. Try again when you have a connection.");
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  return (
+    <div className="flex flex-wrap items-center gap-2 border-t px-3 py-2">
+      <button
+        type="button"
+        onClick={() => void send()}
+        disabled={busy || result !== null}
+        className="inline-flex min-h-9 items-center gap-1.5 rounded-md px-2 text-xs font-medium text-primary underline underline-offset-2 focus-visible:ring-3 focus-visible:ring-ring/50 disabled:opacity-60"
+      >
+        <Flag aria-hidden="true" className="size-3.5" />
+        {busy ? "Sending?" : "Got refused here"}
+      </button>
+      <button
+        type="button"
+        onClick={() => setNoteOpen((value) => !value)}
+        className="min-h-9 rounded-md px-2 text-xs text-muted-foreground underline underline-offset-2 focus-visible:ring-3 focus-visible:ring-ring/50"
+      >
+        {noteOpen ? "Hide note" : "Add a note"}
+      </button>
+      {result ? (
+        <span role="status" className="text-xs text-muted-foreground">
+          {result}
+        </span>
+      ) : null}
+      {error ? (
+        <span role="alert" className="text-xs text-destructive">
+          {error}
+        </span>
+      ) : null}
+      {noteOpen ? (
+        <label className="w-full text-xs text-muted-foreground">
+          Optional note
+          <textarea
+            value={note}
+            onChange={(event) => setNote(event.target.value.slice(0, 500))}
+            rows={2}
+            maxLength={500}
+            className="mt-1 w-full rounded-md border bg-background p-2 text-sm text-foreground"
+          />
+        </label>
+      ) : null}
+    </div>
   );
 }
 

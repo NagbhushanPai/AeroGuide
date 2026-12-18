@@ -16,7 +16,7 @@ from app.models.lounges import (
 )
 from app.models.observations import AirportSighting, OsmTerminal
 from app.models.sources import RecordSource, Source, SourceCheck
-from app.models.usage import ProviderUsage
+from app.models.usage import ProviderUsage, RefusalReport
 
 __all__ = [
     "AccessProgram",
@@ -35,6 +35,7 @@ __all__ = [
     "OsmTerminal",
     "PolicyRule",
     "ProviderUsage",
+    "RefusalReport",
     "RecordSource",
     "Source",
     "SourceCheck",

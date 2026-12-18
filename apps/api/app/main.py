@@ -164,6 +164,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         per_minute=settings.api_rate_limit_per_minute,
         exempt=("/api/v1/health", "/mcp"),
     )
+    app.add_middleware(RateLimit, per_minute=5, only=("/api/v1/refusals",))
     # Fare search spends a paid request budget: a tighter per-client limit on top.
     app.add_middleware(
         RateLimit, per_minute=settings.fares_rate_limit_per_minute, only=("/api/v1/fares/",)
